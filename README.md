@@ -98,7 +98,7 @@ Copy `.env.example` to `.env` and set `HINDSIGHT_API_URL` and `HINDSIGHT_BEARER_
 - [`scripts/hs_cli.py`](scripts/hs_cli.py) — CLI for Workset Batons, Research Vault `$0` Shield, and Checkpoints
 - [`scripts/memory_scorecard.py`](scripts/memory_scorecard.py) — Empirical 14-day delivery, bimodal latency, and reminder-turn scorecard
 - [`whitepaper/`](whitepaper/) — Full technical white paper (`.md`, `.typ`, `.pdf`)
-- [`publish_kit/`](publish_kit/) — Launch materials for GitHub Releases, LinkedIn, X, Hacker News/Reddit, and SRIM Works Blog
+- [`publish_kit/`](publish_kit/) — Launch materials for GitHub Releases, X, Hacker News (`Show HN`), and NuAIBot Blog
 
 ---
 
@@ -116,8 +116,7 @@ Copy `.env.example` to `.env` and set `HINDSIGHT_API_URL` and `HINDSIGHT_BEARER_
       <a href="https://github.com/srimworks">github.com/srimworks</a> ·
       <a href="https://github.com/nuaibot">github.com/nuaibot</a> ·
       <a href="https://huggingface.co/kireetialugunulla">Hugging Face</a> ·
-      <a href="https://nuaibot.com/">nuaibot.com</a> ·
-      <a href="mailto:kireeti.av@gmail.com">kireeti.av@gmail.com</a>
+      <a href="https://nuaibot.com/">nuaibot.com</a>
     </td>
   </tr>
 </table>

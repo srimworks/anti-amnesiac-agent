@@ -70,8 +70,8 @@ And we're open about our `v7.3` bottleneck too: Turn-1 remote timestamp checks h
 Everything is now open-source (MIT License, 100% Python stdlib, runs in **Local-Only Mode** with zero cloud server required—just drop in the skill & hooks):
 
 - **GitHub Repo + Skill:** `https://github.com/srimworks/anti-amnesiac-agent`
+- **Full Write-Up (NuAIBot Blog):** `<INSERT_NUAIBOT_BLOG_URL>`
 - **Full White Paper (PDF):** Included in `/whitepaper/` & Releases
-- **LinkedIn:** `https://www.linkedin.com/in/vigneswara-kireeti-alugunulla-505293158/`
 - **Hugging Face & Site:** `https://huggingface.co/kireetialugunulla` · `https://nuaibot.com/`
 
 Built by Alugunulla Vigneswara Kireeti (Vignesh) — SRIM Works / NuAIBot Technologies. Run `memory_scorecard.py` on your own chats and share your numbers!

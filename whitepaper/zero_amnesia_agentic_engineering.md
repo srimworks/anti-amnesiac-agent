@@ -6,7 +6,7 @@
 
 **Author:** Alugunulla Vigneswara Kireeti (Vignesh) — *Principal AI Systems Architect & Sovereign Engineering Lead*  
 **Affiliation:** SRIM Works / NuAIBot Technologies Pvt. Ltd. (Hyderabad, India)  
-**Profiles:** [LinkedIn](https://www.linkedin.com/in/vigneswara-kireeti-alugunulla-505293158/) · [github.com/srimworks](https://github.com/srimworks) · [github.com/nuaibot](https://github.com/nuaibot) · [Hugging Face](https://huggingface.co/kireetialugunulla) · [nuaibot.com](https://nuaibot.com/) · [kireeti.av@gmail.com](mailto:kireeti.av@gmail.com)  
+**Profiles:** [LinkedIn](https://www.linkedin.com/in/vigneswara-kireeti-alugunulla-505293158/) · [github.com/srimworks](https://github.com/srimworks) · [github.com/nuaibot](https://github.com/nuaibot) · [Hugging Face](https://huggingface.co/kireetialugunulla) · [nuaibot.com](https://nuaibot.com/)  
 **Date:** December 15, 2026  
 **Version:** 1.0 (Production Telemetry Edition — Architecture `v7.2`)  
 **Repository:** [github.com/srimworks/anti-amnesiac-agent](https://github.com/srimworks/anti-amnesiac-agent)  
@@ -233,4 +233,3 @@ Eliminating AI agent amnesia does not require heavyweight LLM memory summarizers
 - **GitHub:** [github.com/srimworks](https://github.com/srimworks) · [github.com/nuaibot](https://github.com/nuaibot)
 - **Hugging Face:** [huggingface.co/kireetialugunulla](https://huggingface.co/kireetialugunulla)
 - **Website:** [nuaibot.com](https://nuaibot.com/)
-- **Email:** [kireeti.av@gmail.com](mailto:kireeti.av@gmail.com)

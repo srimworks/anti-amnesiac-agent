@@ -79,8 +79,7 @@
         #link("https://github.com/srimworks")[github.com/srimworks] ·
         #link("https://github.com/nuaibot")[github.com/nuaibot] ·
         #link("https://huggingface.co/kireetialugunulla")[Hugging Face] ·
-        #link("https://nuaibot.com/")[nuaibot.com] ·
-        #link("mailto:kireeti.av@gmail.com")[kireeti.av\@gmail.com]
+        #link("https://nuaibot.com/")[nuaibot.com]
       ]
     ],
   )
@@ -212,8 +211,7 @@ By combining `0 ms` local deterministic rules, KV-cache-preserving Shift-Change 
         #link("https://github.com/srimworks")[github.com/srimworks] |
         #link("https://github.com/nuaibot")[github.com/nuaibot] |
         #link("https://huggingface.co/kireetialugunulla")[Hugging Face] |
-        #link("https://nuaibot.com/")[nuaibot.com] |
-        #link("mailto:kireeti.av@gmail.com")[kireeti.av\@gmail.com]
+        #link("https://nuaibot.com/")[nuaibot.com]
       ]
     ],
   )
