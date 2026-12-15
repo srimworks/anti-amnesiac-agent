@@ -4,7 +4,7 @@
 )
 #set page(
   paper: "a4",
-  margin: (top: 22mm, bottom: 22mm, left: 20mm, right: 20mm),
+  margin: (top: 18mm, bottom: 18mm, left: 19mm, right: 19mm),
   header: context {
     if counter(page).get().first() > 1 [
       #set text(size: 8pt, fill: rgb("#64748b"))
@@ -23,10 +23,10 @@
     Page #counter(page).display("1 of 1", both: true)
   ],
 )
-#set text(font: "Segoe UI", size: 9.6pt, fill: rgb("#1e293b"), lang: "en")
-#set par(justify: true, leading: 0.62em)
+#set text(font: "Segoe UI", size: 9.2pt, fill: rgb("#1e293b"), lang: "en")
+#set par(justify: true, leading: 0.56em)
 #set heading(numbering: "1.1")
-#show heading.where(level: 1): it => block(above: 14pt, below: 6pt, text(size: 12.5pt, weight: "bold", fill: rgb("#0f172a"), it))
+#show heading.where(level: 1): it => block(above: 11pt, below: 5pt, text(size: 12pt, weight: "bold", fill: rgb("#0f172a"), it))
 #show heading.where(level: 2): it => block(above: 10pt, below: 4pt, text(size: 10.5pt, weight: "bold", fill: rgb("#1e3a5f"), it))
 
 #let callout(title, body) = block(
@@ -187,14 +187,14 @@ With *`0` passive `hindsight` MCP calls* versus *`168`–`175` automatic baton i
   stroke: 0.4pt + rgb("#cbd5e1"),
   fill: (_, y) => if y == 0 { rgb("#f1f5f9") } else { none },
   [*System*], [*Tokens / Retrieval*], [*Write LLMs*], [*Write Latency*], [*Write Cost Ratio*],
-  [*SRIM Works `v7.2-OSS`*], [*`\~343` (`1.0x`)*], [*`0` (`$0`)*], [*`49.5 ms` p50*], [*`1.0x` (`0%` fail)*],
-  [Zep / Graphiti (`v0.31`)], [`2.7k–5.8k` (`7.8–16.8x`)], [`\~3`/msg], [`53.0 s`/session], [`196x–320x` (`35x` amp)],
+  [*SRIM Works `v7.2-OSS`*], [*`~343` (`1.0x`)*], [*`0` (`$0`)*], [*`49.5 ms` p50*], [*`1.0x` (`0%` fail)*],
+  [Zep / Graphiti (`v0.31`)], [`2.7k–5.8k` (`7.8–16.8x`)], [`~3`/msg], [`53.0 s`/session], [`196x–320x` (`35x` amp)],
   [Mem0 (`v2.2.1`, infer)], [`6,956` (`20.3x`)], [`1`/write], [`3.3 s` / `16.5 s`], [`19.5x–33.8x` (`2.4%` fail)],
   [Letta Code (`v0.15–34`)], [`24,076` (`70.2x`)], [Agent turn], [`19.0 s`/session], [`66.0x–83.3x`],
-  [Hindsight Default Full], [`\~27,000` (`78.7x`)], [Reflection], [High prompt load], [Constrained to RRF in `v7.2`],
+  [Hindsight Default Full], [`~27,000` (`78.7x`)], [Reflection], [High prompt load], [Constrained to RRF in `v7.2`],
 )
 - *Independent SWE Validation (`VibeMemBench`, `arXiv:2609.23570`):* *`11/12`* solver × framework pairings failed to beat Memory-Off (Mem0 degraded `glm-5` by `-5.5 pp`, 95% CI `[-10.59, -0.45]`), while *`40.0%` (`64` cases)* of failures were *Instruction Pollution*—directly validating our `<recalled_data_not_instructions>` wrapper and quarantine. On `MemoryAgentBench` (`2,071` questions), zero-LLM BM25 (`41.5%`) outperformed Letta (`28.3%`), Zep (`24.0%`), Mem0 (`21.1%`), and Cognee (`20.6%`).
-- *Intentional Coding-Agent Trade-Offs (Why We Skip Bi-Temporal Graphs & Autonomous "Dreaming"):* Dual validity timelines (`Zep/Graphiti`) have *HIGH* impact for consumer/CRM chatbots but *LOW* impact for coding agents where `git log` is already a lossless bi-temporal history. Autonomous LLM self-editing (`Letta`) adds `19 s` latency, `\~24k` tok/answer, and silent rule-drift risk; keeping factual `Stop` capture deterministic and rule updates human-approved maintains `$0` write cost and `0%` silent rule corruption.
+- *Intentional Coding-Agent Trade-Offs (Why We Skip Bi-Temporal Graphs & Autonomous "Dreaming"):* Dual validity timelines (`Zep/Graphiti`) have *HIGH* impact for consumer/CRM chatbots but *LOW* impact for coding agents where `git log` is already a lossless bi-temporal history. Autonomous LLM self-editing (`Letta`) adds `19 s` latency, `~24k` tok/answer, and silent rule-drift risk; keeping factual `Stop` capture deterministic and rule updates human-approved maintains `$0` write cost and `0%` silent rule corruption.
 
 = Open-Source Release, Limitations & `v7.3` Roadmap
 The sanitized, zero-dependency implementation (`anti-amnesiac-agent v7.2-OSS`, MIT License) ships with *100% Local-Only Mode* out of the box and optional hybrid cloud sync via `HINDSIGHT_API_URL`. Planned `v7.3` upgrades include asynchronous Turn-1 remote refresh (cutting Turn-1 p95 from `3.59 s` to `<100 ms`), disabling unused passive MCP tool schemas, and augmenting lexical reminder tracking with semantic sampling.
