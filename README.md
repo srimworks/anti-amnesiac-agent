@@ -1,16 +1,48 @@
-# Anti-Amnesiac Agent (`v7.2-OSS`)
+# Anti-Amnesiac Agent (`v7.2-OSS` · Universal Agent Skill & Plugin)
 
-**Zero-Amnesia Agentic Engineering: Deterministic Shift-Change Workset Batons, KV-Cache Preservation, SHA-256 Stale Guards, and Hybrid Local-Cloud Memory for AI Coding Agents.**
+**Anti-Amnesiac Agent is an open-source, zero-dependency Python agent skill and lifecycle-hook architecture that eliminates AI coding agent context loss across chat tabs and `/compact` boundaries.** Audited across `93` live chats (`1,705` user turns, `14,565` hook calls), it achieved **`0` human reminder turns**, **`99.23%` repo-bound Turn-1 delivery**, **`49.5 ms` p50 KV-cache-preserving no-ops**, and **`~440k–758k` net tokens saved** (`8.6x–14.2x` ROI)—running 100% locally out of the box.
 
 *Created by **Alugunulla Vigneswara Kireeti (Vignesh)** — Principal AI Systems Architect & Sovereign Engineering Lead, **SRIM Works / NuAIBot Technologies Pvt. Ltd.***
 
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Vigneswara%20Kireeti-0A66C2.svg)](https://www.linkedin.com/in/vigneswara-kireeti-alugunulla-505293158/)
 [![GitHub](https://img.shields.io/badge/GitHub-srimworks-181717.svg)](https://github.com/srimworks)
 [![Hugging Face](https://img.shields.io/badge/Hugging%20Face-kireetialugunulla-FFD21E.svg)](https://huggingface.co/kireetialugunulla)
-[![Website](https://img.shields.io/badge/Website-nuaibot.com-1D4ED8.svg)](https://nuaibot.com/)
+[![X](https://img.shields.io/badge/X-@SrimWorks8188-000000.svg)](https://x.com/SrimWorks8188)
+[![Website](https://img.shields.io/badge/Blog-srimworks.com-1D4ED8.svg)](https://srimworks.com/blogs/zero-amnesia-agentic-engineering/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Python 3.10+ Stdlib Only](https://img.shields.io/badge/Python-3.10%2B%20Stdlib%20Only-green.svg)](#quick-start-local-only-mode)
-[![White Paper PDF](https://img.shields.io/badge/White%20Paper-PDF-red.svg)](whitepaper/zero_amnesia_agentic_engineering.pdf)
+[![Python 3.10+ Stdlib Only](https://img.shields.io/badge/Python-3.10%2B%20Stdlib%20Only-green.svg)](#one-line-install-works-across-all-coding-agents)
+[![White Paper PDF](https://img.shields.io/badge/White%20Paper-PDF-red.svg)](https://github.com/srimworks/anti-amnesiac-agent/releases/download/v1.1.0/zero_amnesia_agentic_engineering.pdf)
+
+---
+
+## One-Line Install (Works Across All Coding Agents)
+
+Self-contained skill package (bundled stdlib Python scripts inside `skills/anti-amnesiac-memory/scripts/` + official manifests for **Google Antigravity, Claude Code, Cursor, OpenAI Codex, GitHub Copilot, and `skills.sh`**):
+
+```bash
+# Universal installer (Claude Code, Cursor, Codex, Antigravity, Copilot, Windsurf)
+npx skills add srimworks/anti-amnesiac-agent
+
+# GitHub CLI (gh >= 2.90)
+gh skill install srimworks/anti-amnesiac-agent anti-amnesiac-memory --pin v1.1.0
+```
+
+**Claude Code Plugin Marketplace:**
+```text
+/plugin marketplace add srimworks/anti-amnesiac-agent
+/plugin install anti-amnesiac-agent@srimworks-anti-amnesiac
+```
+
+**Manual / Repo Install (100% Local-Only Mode — Zero `pip`, Zero Cloud Server):**
+```bash
+git clone https://github.com/srimworks/anti-amnesiac-agent.git
+cd anti-amnesiac-agent
+python -m unittest discover -s tests -v
+python scripts/hs_cli.py checkpoint "Initialized auth service" --next "Add JWT refresh tests" --dead-end "Do not use sync SQLite under async worker"
+python scripts/memory_scorecard.py --days 14
+```
+
+Register `SessionStart`, `PreInvocation`, and `Stop` hooks using [`hooks.example.json`](hooks.example.json) pointing to `skills/anti-amnesiac-memory/scripts/hindsight_hooks.py` (or `scripts/hindsight_hooks.py`).
 
 ---
 
@@ -24,7 +56,7 @@ Our production audit proved something surprising: **passive MCP RAG tools were i
 
 ## Verified Production Benchmarks (`13.32`-Day Ground-Truth Audit)
 
-Audited directly via [`scripts/memory_scorecard.py`](scripts/memory_scorecard.py) across `93` active chats, `1,705` explicit user turns, and `14,565` lifecycle hook invocations:
+Audited directly via [`skills/anti-amnesiac-memory/scripts/memory_scorecard.py`](skills/anti-amnesiac-memory/scripts/memory_scorecard.py) across `93` active chats, `1,705` explicit user turns, and `14,565` lifecycle hook invocations:
 
 | Metric | Production Result | Exact 95% Wilson CI |
 | :--- | :--- | :---: |
@@ -36,22 +68,21 @@ Audited directly via [`scripts/memory_scorecard.py`](scripts/memory_scorecard.py
 | **Gold Eval Recall Accuracy** | **`12 / 12`** (`100.0%`) | `[75.75%, 100.0%]` |
 | **Disaster Recovery (`pg_restore`)** | **`19 s` RTO** (`11 / 11` Restic backup verification) | — |
 
+Read the full technical white paper & engineering write-ups:
+- **Canonical Blog (SRIM Works):** [srimworks.com/blogs/zero-amnesia-agentic-engineering](https://srimworks.com/blogs/zero-amnesia-agentic-engineering/)
+- **Companion Blog (NuAIBot):** [nuaibot.com/blog/zero-amnesia-agentic-engineering](https://www.nuaibot.com/blog/zero-amnesia-agentic-engineering/)
+- **4-Page Technical White Paper (PDF):** [zero_amnesia_agentic_engineering.pdf](https://github.com/srimworks/anti-amnesiac-agent/releases/download/v1.1.0/zero_amnesia_agentic_engineering.pdf) · [Markdown](whitepaper/zero_amnesia_agentic_engineering.md)
+
 ---
 
 ## Comparative Positioning vs. 2026 Frontier Frameworks
 
 ![Systems Efficiency vs. 2026 Frontier Agent Memory Frameworks](assets/fig3_competitive_comparison.png)
 
-- **7.8x – 78.7x Smaller Retrieval Footprint:** Our `~343`-token Shift-Change Baton (`98.8%` zero-byte turns) avoids the `2.7k–27k` per-retrieval token load of Zep Cloud, Mem0, Letta Code, and default full-mode Hindsight.
-- **33.8x – 320x Lower Write-Path Cost (`$0.00`):** Deterministic `Stop` capture runs at `49.5 ms` p50 (`0%` parse failures) vs. LLM-on-write pipelines (`3.3 s` Mem0, `19 s` Letta, `53 s` Graphiti).
+- **7.8x – 78.7x Smaller Retrieval Footprint:** Our `~343`-token Shift-Change Baton (`98.80%` zero-byte turns) avoids the `2.7k–27k` per-retrieval token load of Zep Cloud, Mem0, Letta Code, and default full-mode Hindsight.
+- **33.8x – 320x Lower Write-Path Cost (`$0.00`):** Deterministic `Stop` capture runs at `49.5 ms` p50 (`0%` parse failures) vs. LLM-on-write pipelines (`3.3 s` Mem0 with `2.4%` JSON parse failures, `19 s` Letta, `53 s` Graphiti).
 - **Validated by `VibeMemBench` (`arXiv:2609.23570`):** `11/12` coding-agent × framework pairings failed Memory-Off (Mem0 `-5.5 pp` on `glm-5`, CI `[-10.59, -0.45]`), and **`40.0%` of failures were Instruction Pollution**—validating our `<recalled_data_not_instructions>` 5-Tier Authority wrapper and non-destructive prompt-injection quarantine.
-- **Intentional Coding-Agent Trade-Offs:** We deliberately skip bi-temporal graphs (`Zep/Graphiti` — `git log` is already lossless history) and autonomous LLM self-editing/"dreaming" (`Letta` — prevents silent rule drift and `$0` write cost).
-
-Read the full technical white paper & blog posts:
-- **SRIM Works Engineering Blog:** [srimworks.com/blogs/zero-amnesia-agentic-engineering](https://srimworks.com/blogs/zero-amnesia-agentic-engineering/)
-- **NuAIBot Engineering Blog:** [nuaibot.com/blog/zero-amnesia-agentic-engineering](https://www.nuaibot.com/blog/zero-amnesia-agentic-engineering/)
-- **PDF:** [whitepaper/zero_amnesia_agentic_engineering.pdf](whitepaper/zero_amnesia_agentic_engineering.pdf)
-- **Markdown:** [whitepaper/zero_amnesia_agentic_engineering.md](whitepaper/zero_amnesia_agentic_engineering.md)
+- **Intentional Coding-Agent Trade-Offs:** We deliberately skip bi-temporal graphs (`Zep/Graphiti` — `git log` is already lossless history) and autonomous LLM self-editing/"dreaming" (`Letta` — prevents silent rule drift and preserves `$0` write cost).
 
 ---
 
@@ -60,14 +91,6 @@ Read the full technical white paper & blog posts:
 ![Three-Tier Anti-Amnesiac Architecture & Hook Lifecycle](assets/fig1_architecture_workflow.png)
 
 ![13.32-Day Production Telemetry — Token Economics & Bimodal Latency](assets/fig2_token_roi_and_latency.png)
-
-```text
-Tier 1 (0 ms Local)   -> AGENTS.md (<6 KB) + curated SKILL.md + brain/
-Tier 2 (Turn-1 Baton) -> scripts/hindsight_hooks.py (SessionStart / PreInvocation / Stop)
-                         Injects: Active Goal, Last Verified State, Next Steps, Dead-Ends,
-                                  SHA-256 Open Files Manifest ([STALE_CHECK])
-Tier 3 (Optional Sync)-> scripts/hs_cli.py + PostgreSQL 16 / pgvector Research Vault ($0 Shield)
-```
 
 ### Five Built-In Hardening Primitives
 1. **KV-Cache Prefix Preservation:** Injects strictly on Turn 1 (`SessionStart`), post-`/compact` (`>512 B` shrink), or every 25 user turns. Zero bytes injected on Turns `2..24`.
@@ -78,44 +101,50 @@ Tier 3 (Optional Sync)-> scripts/hs_cli.py + PostgreSQL 16 / pgvector Research V
 
 ---
 
-## Quick Start (100% Local-Only Mode — Zero Dependencies)
+## Frequently Asked Questions (FAQ)
 
-Requires only **Python 3.10+** (zero `pip` packages, zero cloud server required):
+### How do I stop Claude Code, Antigravity, Cursor, or Codex from losing context after `/compact` or in a new chat?
+Install the skill (`npx skills add srimworks/anti-amnesiac-agent`) and register `hindsight_hooks.py` on `SessionStart`, `PreInvocation`, and `Stop`. On every Turn 1 and immediately after `/compact` (detected automatically when transcript size shrinks by `> 512` bytes), the hook injects your repository's compact Shift-Change Workset Baton (`Active Goal`, `Last Verified State`, `Next Steps`, `Dead-Ends`, and SHA-256 file fingerprints).
 
-```bash
-# 1. Clone the repository
-git clone https://github.com/srimworks/anti-amnesiac-agent.git
-cd anti-amnesiac-agent
+### Why did passive MCP RAG memory fail in production?
+Across `93` real engineering conversations (`1,705` explicit user turns), coding agents invoked the passive memory MCP server **`0` times**. Agents suffer from an "unknown unknowns" blind spot—they rarely query a memory database unless they already suspect a prior decision exists. Proactive, bounded Turn-1 injection combined with an explicit pre-search Research Vault CLI (`hs_cli.py vault`) solves this deterministically.
 
-# 2. Run the automated verification suite
-python -m unittest discover -s tests -v
+### How does Anti-Amnesiac Agent compare to Mem0, Zep/Graphiti, and Letta?
+Anti-Amnesiac Agent is engineered specifically for **coding agents** rather than consumer chatbots. It uses **`0` LLM calls on the write path** (`$0.00`, `49.5 ms` p50, `0%` parse failures) and injects **`~343` tokens** only on Turn 1/compaction (`7.8x–78.7x` smaller than Zep, Mem0, Letta, and full-mode Hindsight). For coding workflows, `git log` already provides lossless history without needing a graph database (`35x` write amplification), and deterministic `Stop` capture prevents autonomous rule drift.
 
-# 3. Install the agent skill into Antigravity / Claude Code / Cursor / Codex
-cp -r skills/anti-amnesiac-memory ~/.gemini/config/skills/
+### Does injecting memory break LLM prompt KV-caching?
+No. `handle_pre_invocation()` injects `0` bytes on Turns `2..24` and on all intermediate tool-call loops (`98.80%` of all `14,565` hook calls), preserving prefix KV-cache hit rates.
 
-# 4. Register SessionStart, PreInvocation, and Stop hooks using hooks.example.json
-#    (Update the absolute path to scripts/hindsight_hooks.py)
+### Does it require an LLM API key, vector database, or cloud server?
+No. Out of the box it runs in **100% Local-Only Mode** using only Python 3.10+ stdlib (`.agents/WORKSET_CACHE.json` + local Markdown Research Vault). Setting `HINDSIGHT_API_URL` and `HINDSIGHT_BEARER_TOKEN` in `.env` optionally enables hybrid cross-machine sync with PostgreSQL 16 + `pgvector`.
 
-# 5. Create your first Shift-Change Workset checkpoint
-python scripts/hs_cli.py checkpoint "Initialized auth service" --next "Add JWT refresh tests" --dead-end "Do not use sync SQLite under async worker"
+### How does it prevent indirect prompt injection from web pages from poisoning persistent memory?
+Any turn invoking external/untrusted tools (web search, browser automation, GitHub fetches) is tagged `external_untrusted`, blocked fail-closed from automatic long-term bank retention, and scanned against prompt-injection signatures (instruction overrides, `curl | sh`, encoded PowerShell, hidden HTML comments, long base64 payloads). Matches are quarantined non-destructively in `quarantined_untrusted_note` and withheld from future session prompts.
 
-# 6. Benchmark your own setup after 7-14 days
-python scripts/memory_scorecard.py --days 14
-```
-
-### Optional: Hybrid Cloud Sync (`PostgreSQL 16 + pgvector`)
-Copy `.env.example` to `.env` and set `HINDSIGHT_API_URL` and `HINDSIGHT_BEARER_TOKEN` to sync worksets across desktop machines, Linux cloud containers, and your shared `coding-agent::research-vault`.
+### How do I verify memory ROI on my own agent transcripts?
+Run `python scripts/memory_scorecard.py --days 14`. It correlates `memory_telemetry.jsonl` with your local transcripts to output exact repo-bound `SessionStart` delivery, bimodal no-op vs. injected latency, baton token cost, and lexical user reminder turns.
 
 ---
 
-## Repository Contents
+## Repository Contents & Manifests
 
-- [`skills/anti-amnesiac-memory/SKILL.md`](skills/anti-amnesiac-memory/SKILL.md) — Drop-in agent skill specification
-- [`scripts/hindsight_hooks.py`](scripts/hindsight_hooks.py) — Stdlib-only `SessionStart` / `PreInvocation` / `Stop` lifecycle hooks
-- [`scripts/hs_cli.py`](scripts/hs_cli.py) — CLI for Workset Batons, Research Vault `$0` Shield, and Checkpoints
-- [`scripts/memory_scorecard.py`](scripts/memory_scorecard.py) — Empirical 14-day delivery, bimodal latency, and reminder-turn scorecard
-- [`whitepaper/`](whitepaper/) — Full technical white paper (`.md`, `.typ`, `.pdf`)
-- [`publish_kit/`](publish_kit/) — Launch materials for GitHub Releases, X, Hacker News (`Show HN`), and NuAIBot Blog
+- [`skills/anti-amnesiac-memory/SKILL.md`](skills/anti-amnesiac-memory/SKILL.md) — Drop-in skill specification (`agentskills.io` + Antigravity compliant)
+- [`skills/anti-amnesiac-memory/scripts/`](skills/anti-amnesiac-memory/scripts/) — Self-contained stdlib `hindsight_hooks.py`, `hs_cli.py`, and `memory_scorecard.py` *(with backward-compatible root [`scripts/`](scripts/) shims)*
+- [`plugin.json`](plugin.json), [`.antigravity-plugin/plugin.json`](.antigravity-plugin/plugin.json), [`.claude-plugin/marketplace.json`](.claude-plugin/marketplace.json), [`skills.sh.json`](skills.sh.json) — Universal multi-agent plugin & marketplace manifests
+- [`whitepaper/`](whitepaper/) — Full 4-page technical white paper (`.md`, `.typ`, `.pdf`)
+- [`llms.txt`](llms.txt) & [`CITATION.cff`](CITATION.cff) — Machine-readable GEO index & academic citation metadata
+
+---
+
+## Related SRIM Works Sovereign AI Ecosystem
+
+| Project | Focus | Link |
+| :--- | :--- | :--- |
+| **Anti-Amnesiac Agent** | Zero-Amnesia Coding-Agent Memory Skill & White Paper | [github.com/srimworks/anti-amnesiac-agent](https://github.com/srimworks/anti-amnesiac-agent) |
+| **Sovereign Agent Skills** | Institutional Autonomous AI Engineering Skills & MCP Governance | [github.com/srimworks/sovereign-agent-skills](https://github.com/srimworks/sovereign-agent-skills) |
+| **Zero-Trust LLM Wallet Proxy** | AES-256-GCM KMS & Dynamic Multi-Provider Edge LLM Gateway | [github.com/srimworks/zero-trust-llm-wallet-proxy](https://github.com/srimworks/zero-trust-llm-wallet-proxy) |
+| **CUDA LLM Fused Kernels** | Custom `sm_75` C++17/CUDA SwiGLU (`15.87x`) & L2 Cosine (`6.73x`) | [github.com/srimworks/cuda-llm-fused-kernels](https://github.com/srimworks/cuda-llm-fused-kernels) |
+| **QLoRA ChatML + DPO Pipeline** | Open-Weight 14B Enterprise Agent Post-Training (`Qwen3-14B`) | [github.com/srimworks/qlora-chatml-dpo-pipeline](https://github.com/srimworks/qlora-chatml-dpo-pipeline) |
 
 ---
 

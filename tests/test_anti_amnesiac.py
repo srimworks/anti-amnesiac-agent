@@ -141,6 +141,30 @@ class TestAntiAmnesiacAgent(unittest.TestCase):
         verdict, _ = memory_scorecard.compute_verdict(14, tele, {"reminder_turns": 0})
         self.assertEqual(verdict, "COLLECTING_DATA")
 
+    def test_universal_skill_manifests_and_seo_geo_files(self) -> None:
+        manifests = [
+            ROOT / "plugin.json",
+            ROOT / ".antigravity-plugin" / "plugin.json",
+            ROOT / ".claude-plugin" / "marketplace.json",
+            ROOT / ".claude-plugin" / "plugin.json",
+            ROOT / "skills.sh.json",
+        ]
+        for mf in manifests:
+            self.assertTrue(mf.is_file(), f"Missing manifest: {mf}")
+            data = json.loads(mf.read_text(encoding="utf-8"))
+            self.assertIsInstance(data, dict)
+
+        skill_dir = ROOT / "skills" / "anti-amnesiac-memory"
+        skill_md = (skill_dir / "SKILL.md").read_text(encoding="utf-8")
+        self.assertIn("name: anti-amnesiac-memory", skill_md)
+        self.assertIn("license: MIT", skill_md)
+        for script_name in ("hindsight_hooks.py", "hs_cli.py", "memory_scorecard.py"):
+            self.assertTrue((skill_dir / "scripts" / script_name).is_file())
+            self.assertTrue((ROOT / "scripts" / script_name).is_file())
+
+        self.assertTrue((ROOT / "llms.txt").is_file())
+        self.assertTrue((ROOT / "CITATION.cff").is_file())
+
 
 if __name__ == "__main__":
     unittest.main()

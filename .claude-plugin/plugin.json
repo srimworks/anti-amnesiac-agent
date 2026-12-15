@@ -1,0 +1,14 @@
+{
+  "name": "anti-amnesiac-agent",
+  "version": "1.1.0",
+  "description": "Zero-Amnesia Agentic Memory Skill: Shift-Change Workset Batons, KV-Cache Preservation (98.8% zero-byte turns), pure-Python SHA-256 stale-file guards, and Research Vault $0 Shield.",
+  "author": {
+    "name": "Alugunulla Vigneswara Kireeti (SRIM Works)",
+    "url": "https://srimworks.com/blogs/zero-amnesia-agentic-engineering/"
+  },
+  "repository": "https://github.com/srimworks/anti-amnesiac-agent",
+  "license": "MIT",
+  "skills": [
+    "./skills/anti-amnesiac-memory"
+  ]
+}

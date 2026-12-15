@@ -1,0 +1,13 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "anti-amnesiac-agent",
+  "displayName": "Anti-Amnesiac Agent Memory",
+  "version": "1.1.0",
+  "description": "Eliminate cross-session AI coding agent amnesia with deterministic Turn-1 Shift-Change Workset Batons, KV-cache preservation, pure-Python SHA-256 stale guards, and Research Vault pre-checks.",
+  "author": "Alugunulla Vigneswara Kireeti (SRIM Works)",
+  "suggestedPrompts": [
+    "Save a Shift-Change Workset checkpoint for this repository",
+    "Run the 14-day Anti-Amnesiac memory scorecard on my transcripts",
+    "Query the Research Vault before starting a new web search"
+  ]
+}

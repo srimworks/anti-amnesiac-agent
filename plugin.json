@@ -1,0 +1,16 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/v1/plugin.json",
+  "name": "anti-amnesiac-agent",
+  "displayName": "Anti-Amnesiac Agent Memory",
+  "version": "1.1.0",
+  "description": "Zero-Amnesia Agentic Memory: deterministic Turn-1 Shift-Change Workset Batons, KV-cache preservation (0 bytes on 98.8% of turns), pure-Python SHA-256 stale-file guards, prompt-injection quarantine, and Research Vault $0 Shield.",
+  "author": {
+    "name": "Alugunulla Vigneswara Kireeti (SRIM Works)",
+    "url": "https://srimworks.com/blogs/zero-amnesia-agentic-engineering/"
+  },
+  "repository": "https://github.com/srimworks/anti-amnesiac-agent",
+  "license": "MIT",
+  "skills": [
+    "./skills/anti-amnesiac-memory"
+  ]
+}

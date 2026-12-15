@@ -1,6 +1,6 @@
 [project]
 name = "anti-amnesiac-agent"
-version = "1.0.0"
+version = "1.1.0"
 description = "Zero-Amnesia Agentic Engineering: Deterministic Shift-Change Workset Batons & Hybrid Local-Cloud Memory"
 readme = "README.md"
 license = { text = "MIT" }
@@ -10,8 +10,9 @@ authors = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/srimworks/anti-amnesiac-agent"
+Homepage = "https://srimworks.com/blogs/zero-amnesia-agentic-engineering/"
 Repository = "https://github.com/srimworks/anti-amnesiac-agent"
+Documentation = "https://github.com/srimworks/anti-amnesiac-agent/releases/download/v1.0.0/zero_amnesia_agentic_engineering.pdf"
 Author = "https://www.linkedin.com/in/vigneswara-kireeti-alugunulla-505293158/"
 Organization = "https://nuaibot.com/"
 
@@ -24,4 +25,4 @@ select = ["E", "F", "W", "B", "UP", "RUF"]
 ignore = ["E501"]
 
 [tool.ty.environment]
-extra-paths = ["scripts"]
+extra-paths = ["skills/anti-amnesiac-memory/scripts", "scripts"]

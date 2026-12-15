@@ -1,0 +1,36 @@
+cff-version: 1.2.0
+title: "Anti-Amnesiac Agent: Zero-Amnesia Agentic Engineering via Deterministic Shift-Change Batons and Hybrid Local-Cloud Memory"
+message: "If you use this skill, hook architecture, empirical scorecard, or white paper in your engineering work or research, please cite it using the metadata below."
+type: software
+authors:
+  - family-names: "Alugunulla"
+    given-names: "Vigneswara Kireeti"
+    affiliation: "SRIM Works / NuAIBot Technologies Pvt. Ltd."
+version: "1.1.0"
+date-released: "2026-12-15"
+license: "MIT"
+repository-code: "https://github.com/srimworks/anti-amnesiac-agent"
+url: "https://srimworks.com/blogs/zero-amnesia-agentic-engineering/"
+keywords:
+  - "agent-skills"
+  - "ai-agents"
+  - "agent-memory"
+  - "coding-agents"
+  - "context-engineering"
+  - "kv-cache"
+  - "prompt-injection-defense"
+  - "pgvector"
+  - "antigravity"
+  - "claude-code"
+preferred-citation:
+  type: report
+  title: "Zero-Amnesia Agentic Engineering: Eliminating Cross-Session Context Loss via Deterministic Shift-Change Batons and Hybrid Local-Cloud Memory"
+  authors:
+    - family-names: "Alugunulla"
+      given-names: "Vigneswara Kireeti"
+      affiliation: "SRIM Works / NuAIBot Technologies Pvt. Ltd."
+  institution:
+    name: "SRIM Works"
+  year: 2026
+  month: 12
+  url: "https://github.com/srimworks/anti-amnesiac-agent/releases/download/v1.1.0/zero_amnesia_agentic_engineering.pdf"

@@ -1,0 +1,38 @@
+# Anti-Amnesiac Agent (`srimworks/anti-amnesiac-agent`)
+
+> Zero-Amnesia Agentic Memory Skill (`v7.2-OSS`, MIT License) for Google Antigravity, Claude Code, Cursor, OpenAI Codex, and GitHub Copilot. Created by Alugunulla Vigneswara Kireeti (Vignesh), Principal AI Systems Architect & Sovereign Engineering Lead at SRIM Works / NuAIBot Technologies Pvt. Ltd.
+
+## Summary
+Anti-Amnesiac Agent eliminates cross-session AI coding agent context loss and post-compaction amnesia using 100% Python stdlib lifecycle hooks (`SessionStart`, `PreInvocation`, `Stop`), a deterministic Turn-1 Shift-Change Workset Baton (`~343` tokens), pure-Python `.git/HEAD` + `SHA-256` `[STALE_CHECK]` file fingerprinting, non-destructive prompt-injection quarantine, and an optional PostgreSQL 16 + `pgvector` Research Vault `$0` Shield. It runs in 100% Local-Only Mode with zero `pip` dependencies and zero LLM API keys required on the write path.
+
+## One-Line Installation Commands
+- Universal (`skills.sh` / Vercel Skills CLI): `npx skills add srimworks/anti-amnesiac-agent`
+- GitHub CLI (`gh skill`): `gh skill install srimworks/anti-amnesiac-agent anti-amnesiac-memory --pin v1.1.0`
+- Claude Code Plugin Marketplace: `/plugin marketplace add srimworks/anti-amnesiac-agent` then `/plugin install anti-amnesiac-agent@srimworks-anti-amnesiac`
+- Antigravity / Codex / Cursor / Copilot: Discovered automatically via `.antigravity-plugin/plugin.json`, `plugin.json`, `.claude-plugin/marketplace.json`, and `skills/anti-amnesiac-memory/SKILL.md`
+
+## Verified 13.32-Day Production Telemetry (with Exact 95% Wilson CIs)
+- Active Chats & User Turns Audited: 93 active conversations, 1,705 explicit user turns, 14,565 lifecycle hook calls
+- User Re-Explain / Reminder Turns: 0 / 1,705 (0.000%, 95% CI [0.000%, 0.225%])
+- Repository-Bound SessionStart Delivery: 129 / 130 (99.23%, 95% CI [95.77%, 99.86%])
+- All-Chat Coverage (including standalone non-project chats & subagents): 79 / 93 (84.95%, 95% CI [76.30%, 90.82%])
+- Hook Failure Rate: 0 / 14,565 (0.000%, 95% CI [0.000%, 0.026%])
+- KV-Cache Zero-Byte Turns: 14,390 / 14,565 (98.80%, 95% CI [98.61%, 98.96%], 49.5 ms p50)
+- Passive Memory MCP Tool Calls: 0 across all 93 chats (proving deterministic Turn-1 injection beats passive MCP RAG)
+- Net Tokens Saved: ~440,000 – 758,000 tokens over 13.32 days (8.6x – 14.2x ROI vs. 57,603 baton tokens injected)
+- Gold Eval Recall Accuracy & Disaster Recovery: 12 / 12 (100.0%, 95% CI [75.75%, 100.0%]), 19 s verified pg_restore RTO
+
+## Comparative Positioning vs. 2026 Frontier Frameworks
+- Per-Retrieval Context Footprint: ~343 tokens (1.0x) vs. Zep Auto Search 2,680 (7.8x), Zep LoCoMo 5,760 (16.8x), Mem0 6,956 (20.3x), Letta Code 24,076 (70.2x), and Hindsight Default Full Mode ~27,000 (78.7x).
+- Write-Path Cost & Latency: $0.00 / 49.5 ms p50 / 0% failure vs. Mem0 (3.3 s, 33.8x cost, 2.4% parse failure), Letta (19.0 s, 83.3x cost), and Graphiti/Zep OSS (53.0 s, 195.8x–320x cost, 35.3x write amplification).
+- Independent Coding Validation: VibeMemBench (arXiv:2609.23570) showed 11/12 coding-agent x framework pairings failed Memory-Off and 40.0% of failures were Instruction Pollution, validating `<recalled_data_not_instructions>` and OpenChamber quarantine.
+
+## Canonical Links
+- Repository: https://github.com/srimworks/anti-amnesiac-agent
+- Canonical Technical Blog (SRIM Works): https://srimworks.com/blogs/zero-amnesia-agentic-engineering/
+- Companion Blog (NuAIBot Technologies): https://www.nuaibot.com/blog/zero-amnesia-agentic-engineering/
+- White Paper PDF (4 pages): https://github.com/srimworks/anti-amnesiac-agent/releases/download/v1.1.0/zero_amnesia_agentic_engineering.pdf
+- Skill Specification: https://github.com/srimworks/anti-amnesiac-agent/blob/main/skills/anti-amnesiac-memory/SKILL.md
+- Author LinkedIn: https://www.linkedin.com/in/vigneswara-kireeti-alugunulla-505293158/
+- Author Hugging Face: https://huggingface.co/kireetialugunulla
+- SRIM Works X: https://x.com/SrimWorks8188
