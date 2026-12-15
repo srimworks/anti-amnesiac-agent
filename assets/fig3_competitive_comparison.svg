@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 315" width="880" height="315" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="880" height="315" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="20" y="27" font-size="13" font-weight="700" fill="#0f172a">Figure 3: Systems Efficiency vs. 2026 Frontier Agent Memory Frameworks (Lower Is Better)</text>
+
+  <!-- Left Panel: Per-Retrieval Context Token Footprint -->
+  <rect x="20" y="42" width="424" height="254" rx="6" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="34" y="63" font-size="11" font-weight="700" fill="#0f172a">A. Context Tokens per Retrieval (Log-Scaled Visual)</text>
+
+  <!-- Bar 1: SRIM Works v7.2 -->
+  <text x="34" y="88" font-size="9.5" font-weight="700" fill="#065f46">SRIM Works v7.2 Baton (Baseline)</text>
+  <rect x="34" y="94" width="16" height="18" rx="3" fill="#10b981"/>
+  <text x="56" y="107" font-size="9.5" font-weight="700" fill="#047857">~343 tok (1.0x · 98.8% zero-byte turns)</text>
+
+  <!-- Bar 2: Zep Auto -->
+  <text x="34" y="131" font-size="9.2" fill="#334155">Zep Cloud (Auto Search)</text>
+  <rect x="34" y="137" width="82" height="18" rx="3" fill="#60a5fa"/>
+  <text x="122" y="150" font-size="9.2" font-weight="600" fill="#1d4ed8">2,680 tok (7.8x)</text>
+
+  <!-- Bar 3: Zep LoCoMo -->
+  <text x="34" y="174" font-size="9.2" fill="#334155">Zep Cloud (LoCoMo)</text>
+  <rect x="34" y="180" width="134" height="18" rx="3" fill="#3b82f6"/>
+  <text x="174" y="193" font-size="9.2" font-weight="600" fill="#1d4ed8">5,760 tok (16.8x)</text>
+
+  <!-- Bar 4: Mem0 -->
+  <text x="34" y="217" font-size="9.2" fill="#334155">Mem0 Platform (LoCoMo)</text>
+  <rect x="34" y="223" width="152" height="18" rx="3" fill="#f59e0b"/>
+  <text x="192" y="236" font-size="9.2" font-weight="600" fill="#b45309">6,956 tok (20.3x)</text>
+
+  <!-- Bar 5: Letta / Default Hindsight -->
+  <text x="34" y="260" font-size="9.2" fill="#334155">Letta Code / Hindsight Default Full Mode</text>
+  <rect x="34" y="266" width="235" height="18" rx="3" fill="#ef4444"/>
+  <text x="275" y="279" font-size="9.2" font-weight="700" fill="#b91c1c">24k–27k tok (70x–79x)</text>
+
+  <!-- Right Panel: Write Latency & Cost Amplification -->
+  <rect x="460" y="42" width="400" height="254" rx="6" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="474" y="63" font-size="11" font-weight="700" fill="#0f172a">B. Write-Path Latency &amp; Cost Amplification</text>
+
+  <!-- Bar 1: SRIM Works Stop Hook -->
+  <text x="474" y="88" font-size="9.5" font-weight="700" fill="#065f46">SRIM Works v7.2 Stop Hook (0 LLM Calls)</text>
+  <rect x="474" y="94" width="14" height="18" rx="3" fill="#10b981"/>
+  <text x="494" y="107" font-size="9.5" font-weight="700" fill="#047857">0.05 s (49.5 ms) · $0.00 · 0% fail</text>
+
+  <!-- Bar 2: Mem0 -->
+  <text x="474" y="131" font-size="9.2" fill="#334155">Mem0 (infer=True · 1 LLM call/write)</text>
+  <rect x="474" y="137" width="84" height="18" rx="3" fill="#f59e0b"/>
+  <text x="564" y="150" font-size="9.2" font-weight="600" fill="#b45309">3.3 s (cloud) · 33.8x cost · 2.4% fail</text>
+
+  <!-- Bar 3: Letta Code -->
+  <text x="474" y="174" font-size="9.2" fill="#334155">Letta Code (Autonomous Self-Edit Turn)</text>
+  <rect x="474" y="180" width="165" height="18" rx="3" fill="#f97316"/>
+  <text x="645" y="193" font-size="9.2" font-weight="600" fill="#c2410c">19.0 s/session · 83.3x cost</text>
+
+  <!-- Bar 4: Graphiti / Zep OSS -->
+  <text x="474" y="217" font-size="9.2" fill="#334155">Graphiti / Zep OSS (~3 LLM calls/msg)</text>
+  <rect x="474" y="223" width="228" height="18" rx="3" fill="#ef4444"/>
+  <text x="708" y="236" font-size="9.2" font-weight="700" fill="#b91c1c">53.0 s · 196–320x cost</text>
+
+  <!-- Bottom Validation Callout -->
+  <rect x="474" y="253" width="372" height="32" rx="4" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="0.8"/>
+  <text x="660" y="267" text-anchor="middle" font-size="8.6" font-weight="700" fill="#0f172a">VibeMemBench (arXiv:2609.23570): 11/12 framework runs failed Memory-Off;</text>
+  <text x="660" y="279" text-anchor="middle" font-size="8.4" fill="#334155">40.0% failures = Instruction Pollution → validates v7.2 Quarantine + 5-Tier Rule</text>
+</svg>

@@ -133,22 +133,22 @@ The system enforces strict zero-overlap ownership across three tiers:
 + *Item-Level Provenance & Prompt-Injection Quarantine:* Turns invoking web/browser/external tools are tagged `external_untrusted`, fail-closed against automatic long-term `retain`, and scanned against imperative override / shell-pipe / base64 patterns—quarantining suspicious summaries non-destructively into `quarantined_untrusted_note`.
 + *Sticky `active_goal` Filter & Privacy Blocklist:* Short acks (`"continue"`, `"yes"`, `"ok"`) and questions never overwrite `active_goal`; paths matching `hindsight_exclude.json` (`personal_finance`, `tax_private`, `credentials_vault`) are excluded before read/sync.
 
-= Empirical Production Telemetry (`13.32`-Day Audit)
+= Empirical Production Telemetry (`13.32`-Day Audit with 95% Wilson CIs)
 #table(
-  columns: (1.2fr, 1.8fr, 1.7fr),
-  inset: 5pt,
+  columns: (1.1fr, 1.55fr, 1.45fr, 1.05fr),
+  inset: 4.5pt,
   stroke: 0.4pt + rgb("#cbd5e1"),
   fill: (_, y) => if y == 0 { rgb("#f1f5f9") } else { none },
-  [*Dimension*], [*Metric*], [*Verified Production Value*],
-  [Scale], [Window / Chats / Explicit User Turns], [`13.32 days` / `93` chats / `1,705` turns],
-  [Core Objective], [User Re-Explain / Reminder Turns], [*`0` (`0.00%`)*],
-  [Baton Delivery], [Repository-Bound `SessionStart` Delivery], [*`129 / 130` (`99.2%`)*],
-  [Baton Delivery], [All-Chat Coverage (incl. standalone & subagents)], [`79 / 93` (`84.9%`, `99` batons seen)],
-  [Reliability], [Total Hook Invocations / Errors], [`14,565` events / *`0` errors (`100.0%`)*],
-  [Bimodal Latency], [No-Op Turns (`n = 14,390`, `98.8%`)], [*`49.5 ms` p50* | `107.9 ms` avg | `353.9 ms` p95],
-  [Bimodal Latency], [Injected Turns (`n = 175`, `1.2%`)], [`789.0 ms` p50 | `922.4 ms` avg | `3,596.6 ms` p95],
-  [Tier 1 & 3], [Local Reads / CLI Calls / Passive MCP Calls], [`11,567` reads / `29` CLI (`20` vault) / *`0` MCP*],
-  [Cloud State], [Memory Banks / Total Facts], [`9` active (`5` pre-wired empty) / `497` facts (`431` vault)],
+  [*Dimension*], [*Metric*], [*Observed Value*], [*95% Wilson CI*],
+  [Scale], [Window / Chats / User Turns], [`13.32 d` / `93` / `1,705`], [—],
+  [Core Objective], [User Re-Explain / Reminder Turns], [*`0 / 1,705` (`0.000%`)*], [*`[0.000%, 0.225%]`*],
+  [Baton Delivery], [Repo-Bound `SessionStart` Delivery], [*`129 / 130` (`99.23%`)*], [*`[95.77%, 99.86%]`*],
+  [Baton Delivery], [All-Chat Coverage (incl. standalone)], [`79 / 93` (`84.95%`)], [`[76.30%, 90.82%]`],
+  [Reliability], [Hook Failure / Crash Rate], [*`0 / 14,565` (`0.000%`)*], [*`[0.000%, 0.026%]`*],
+  [KV-Cache], [Zero-Byte No-Op Hook Turns], [*`14,390 / 14,565` (`98.80%`)*], [*`[98.61%, 98.96%]`*],
+  [Latency Split], [No-Op p50 vs. Turn-1 Injected p50], [`49.5 ms` vs. `789.0 ms`], [—],
+  [Tier 1 & 3], [Local Reads / CLI / Passive MCP], [`11,567` / `29` (`20` vault) / *`0` MCP*], [—],
+  [Gold Eval], [Regression Suite Accuracy], [*`12 / 12` (`100.0%`)*], [`[75.75%, 100.0%]`],
 )
 
 == Resolving the `84.9%` vs. `99.2%` Coverage Discrepancy
@@ -175,6 +175,26 @@ With *`0` passive `hindsight` MCP calls* versus *`168`–`175` automatic baton i
 
 - *Speed:* `0 ms` local rule recall (`11,567` reads), `49.5 ms` p50 mid-session overhead, `30–120 s` saved per chat switch, and `<1 s` Research Vault lookups replacing `20–60 s` web searches.
 - *Accuracy & Recovery:* *`12/12` (`100%`)* Gold Eval pass rate, *`0`* reminder turns across `1,705` turns, `11/11` Restic backup verification, and *`19 s` RTO* via scratch `pg_restore`.
+
+= Comparative Statistical Positioning vs. 2026 Frontier Frameworks
+#text(size: 8.6pt, style: "italic", fill: rgb("#475569"))[Methodological boundary: External benchmarks (`VibeMemBench`, `MemoryAgentBench`, `DolphinBench`, matched cost studies) evaluate offline SWE or synthetic QA suites, whereas SRIM Works telemetry measures live engineering continuity. Systems metrics below compare directly measurable retrieval footprint, write-path cost, latency, and reliability.]
+#v(4pt)
+#image("../assets/fig3_competitive_comparison.svg", width: 100%)
+#v(4pt)
+#table(
+  columns: (1.35fr, 1.15fr, 0.85fr, 1.05fr, 1.0fr),
+  inset: 4.5pt,
+  stroke: 0.4pt + rgb("#cbd5e1"),
+  fill: (_, y) => if y == 0 { rgb("#f1f5f9") } else { none },
+  [*System*], [*Tokens / Retrieval*], [*Write LLMs*], [*Write Latency*], [*Write Cost Ratio*],
+  [*SRIM Works `v7.2-OSS`*], [*`\~343` (`1.0x`)*], [*`0` (`$0`)*], [*`49.5 ms` p50*], [*`1.0x` (`0%` fail)*],
+  [Zep / Graphiti (`v0.31`)], [`2.7k–5.8k` (`7.8–16.8x`)], [`\~3`/msg], [`53.0 s`/session], [`196x–320x` (`35x` amp)],
+  [Mem0 (`v2.2.1`, infer)], [`6,956` (`20.3x`)], [`1`/write], [`3.3 s` / `16.5 s`], [`19.5x–33.8x` (`2.4%` fail)],
+  [Letta Code (`v0.15–34`)], [`24,076` (`70.2x`)], [Agent turn], [`19.0 s`/session], [`66.0x–83.3x`],
+  [Hindsight Default Full], [`\~27,000` (`78.7x`)], [Reflection], [High prompt load], [Constrained to RRF in `v7.2`],
+)
+- *Independent SWE Validation (`VibeMemBench`, `arXiv:2609.23570`):* *`11/12`* solver × framework pairings failed to beat Memory-Off (Mem0 degraded `glm-5` by `-5.5 pp`, 95% CI `[-10.59, -0.45]`), while *`40.0%` (`64` cases)* of failures were *Instruction Pollution*—directly validating our `<recalled_data_not_instructions>` wrapper and quarantine. On `MemoryAgentBench` (`2,071` questions), zero-LLM BM25 (`41.5%`) outperformed Letta (`28.3%`), Zep (`24.0%`), Mem0 (`21.1%`), and Cognee (`20.6%`).
+- *Intentional Coding-Agent Trade-Offs (Why We Skip Bi-Temporal Graphs & Autonomous "Dreaming"):* Dual validity timelines (`Zep/Graphiti`) have *HIGH* impact for consumer/CRM chatbots but *LOW* impact for coding agents where `git log` is already a lossless bi-temporal history. Autonomous LLM self-editing (`Letta`) adds `19 s` latency, `\~24k` tok/answer, and silent rule-drift risk; keeping factual `Stop` capture deterministic and rule updates human-approved maintains `$0` write cost and `0%` silent rule corruption.
 
 = Open-Source Release, Limitations & `v7.3` Roadmap
 The sanitized, zero-dependency implementation (`anti-amnesiac-agent v7.2-OSS`, MIT License) ships with *100% Local-Only Mode* out of the box and optional hybrid cloud sync via `HINDSIGHT_API_URL`. Planned `v7.3` upgrades include asynchronous Turn-1 remote refresh (cutting Turn-1 p95 from `3.59 s` to `<100 ms`), disabling unused passive MCP tool schemas, and augmenting lexical reminder tracking with semantic sampling.

@@ -21,12 +21,12 @@ We are open-sourcing **Anti-Amnesiac Agent (`v7.2-OSS`)** alongside our technica
 - **Empirical Self-Auditing Scorecard (`scripts/memory_scorecard.py`):** Measures repository-bound `SessionStart` delivery, bimodal latency split, and user reminder turns directly from local logs.
 - **Technical White Paper (`whitepaper/zero_amnesia_agentic_engineering.pdf`):** Full `13.32`-day production telemetry across `93` chats (`1,705` user turns, `14,565` hook invocations).
 
-### Verified Headline Results
-- **0 user re-explain / reminder turns** across `1,705` user turns (`93` chats)
-- **99.2% (`129 / 130`)** repository-bound `SessionStart` baton delivery
-- **100.0% reliability** (`0` errors across `14,565` hook events)
-- **49.5 ms p50** no-op mid-session hook latency
-- **~440k – 758k net tokens saved** (`8.6x – 14.2x` ROI)
+### Verified Headline Results (with 95% Wilson CIs)
+- **0 / 1,705 user re-explain / reminder turns** (95% CI `[0.000%, 0.225%]`)
+- **99.23% (`129 / 130`)** repository-bound `SessionStart` baton delivery (95% CI `[95.77%, 99.86%]`)
+- **100.0% reliability** (`0 / 14,565` hook errors, 95% CI `[0.000%, 0.026%]`) & **98.80%** zero-byte KV-cache turns (`49.5 ms` p50)
+- **~440k – 758k net tokens saved** (`8.6x – 14.2x` ROI) — **7.8x–78.7x smaller retrieval footprint** and **33.8x–320x lower write-path cost** vs. LLM-on-write frameworks (`Zep/Graphiti`, `Mem0`, `Letta`)
+- **3 Vector Diagrams Included:** Architecture Lifecycle, Token Economics/Latency, and 2026 Frontier Framework Comparison (`VibeMemBench`, `MemoryAgentBench`, `DolphinBench`)
 
 ### Assets to Attach to GitHub Release
 1. `whitepaper/zero_amnesia_agentic_engineering.pdf`

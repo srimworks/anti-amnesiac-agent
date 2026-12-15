@@ -26,15 +26,26 @@ Our production audit proved something surprising: **passive MCP RAG tools were i
 
 Audited directly via [`scripts/memory_scorecard.py`](scripts/memory_scorecard.py) across `93` active chats, `1,705` explicit user turns, and `14,565` lifecycle hook invocations:
 
-| Metric | Production Result |
-| :--- | :--- |
-| **User Re-Explain / "You Forgot" Turns** | **`0`** (`0.00%` across `1,705` user turns) |
-| **Repo-Bound `SessionStart` Delivery** | **`99.2%`** (`129 / 130` repository sessions; `84.9%` across all chats incl. standalone/subagents) |
-| **Hook Reliability** | **`100.0%`** (`0` errors across `14,565` invocations) |
-| **Mid-Session No-Op Latency (`98.8%` of calls)** | **`49.5 ms` p50** (`0` bytes injected — preserves LLM prompt KV-cache) |
-| **Net Tokens Saved (`13.32` Days)** | **`~440,000 – 758,000` tokens** (**`8.6x – 14.2x` ROI** vs. `57,603` baton tokens injected) |
-| **Gold Eval Recall Accuracy** | **`12 / 12` (`100%`)** |
-| **Disaster Recovery (`pg_restore`)** | **`19 s` RTO** (`11 / 11` Restic backup verification) |
+| Metric | Production Result | Exact 95% Wilson CI |
+| :--- | :--- | :---: |
+| **User Re-Explain / "You Forgot" Turns** | **`0 / 1,705`** (`0.000%`) | **`[0.000%, 0.225%]`** |
+| **Repo-Bound `SessionStart` Delivery** | **`99.23%`** (`129 / 130`; `84.95%` all-chat incl. standalone/subagents) | **`[95.77%, 99.86%]`** |
+| **Hook Reliability** | **`100.0%`** (`0` errors across `14,565` invocations) | **`[0.000%, 0.026%]`** |
+| **KV-Cache Zero-Byte Turns** | **`98.80%`** (`14,390 / 14,565` · `49.5 ms` p50) | **`[98.61%, 98.96%]`** |
+| **Net Tokens Saved (`13.32` Days)** | **`~440,000 – 758,000` tokens** (**`8.6x – 14.2x` ROI** vs. `57,603` baton tokens) | — |
+| **Gold Eval Recall Accuracy** | **`12 / 12`** (`100.0%`) | `[75.75%, 100.0%]` |
+| **Disaster Recovery (`pg_restore`)** | **`19 s` RTO** (`11 / 11` Restic backup verification) | — |
+
+---
+
+## Comparative Positioning vs. 2026 Frontier Frameworks
+
+![Systems Efficiency vs. 2026 Frontier Agent Memory Frameworks](assets/fig3_competitive_comparison.png)
+
+- **7.8x – 78.7x Smaller Retrieval Footprint:** Our `~343`-token Shift-Change Baton (`98.8%` zero-byte turns) avoids the `2.7k–27k` per-retrieval token load of Zep Cloud, Mem0, Letta Code, and default full-mode Hindsight.
+- **33.8x – 320x Lower Write-Path Cost (`$0.00`):** Deterministic `Stop` capture runs at `49.5 ms` p50 (`0%` parse failures) vs. LLM-on-write pipelines (`3.3 s` Mem0, `19 s` Letta, `53 s` Graphiti).
+- **Validated by `VibeMemBench` (`arXiv:2609.23570`):** `11/12` coding-agent × framework pairings failed Memory-Off (Mem0 `-5.5 pp` on `glm-5`, CI `[-10.59, -0.45]`), and **`40.0%` of failures were Instruction Pollution**—validating our `<recalled_data_not_instructions>` 5-Tier Authority wrapper and non-destructive prompt-injection quarantine.
+- **Intentional Coding-Agent Trade-Offs:** We deliberately skip bi-temporal graphs (`Zep/Graphiti` — `git log` is already lossless history) and autonomous LLM self-editing/"dreaming" (`Letta` — prevents silent rule drift and `$0` write cost).
 
 Read the full technical white paper & blog posts:
 - **SRIM Works Engineering Blog:** [srimworks.com/blogs/zero-amnesia-agentic-engineering](https://srimworks.com/blogs/zero-amnesia-agentic-engineering/)

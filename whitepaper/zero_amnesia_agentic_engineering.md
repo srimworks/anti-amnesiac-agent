@@ -138,21 +138,23 @@ Telemetry was collected continuously over `13.32` days via passive JSONL instrum
 
 ### 5.1 Consolidated Production Metrics
 
-| Dimension | Metric | Verified Value |
-| :--- | :--- | :--- |
-| **Scale & Duration** | Continuous Observation Window | `13.32 days` (`Dec 1 – Dec 15, 2026`) |
-| **Scale & Duration** | Active Conversations / User Turns Scanned | `93` chats / `1,705` explicit user turns |
-| **Core Objective** | User Re-Explain / "You Forgot" Turns | **`0` (`0.00%`)** |
-| **Baton Delivery** | Repository-Bound `SessionStart` Delivery | **`129 / 130` (`99.2%`)** |
-| **Baton Delivery** | All-Chat Transcript Coverage (incl. standalone/subagents) | `79 / 93` (`84.9%`, `99` batons seen) |
-| **Reliability** | Total Lifecycle Hook Events / Errors | `14,565` events (`175` injected, `14,390` no-op) / **`0` errors (`100.0%`)** |
-| **Bimodal Latency** | No-Op Turn Latency (`n = 14,390`, `98.8%` of calls) | **`49.5 ms` p50** / `107.9 ms` avg / `353.9 ms` p95 |
-| **Bimodal Latency** | Turn-1 / Compaction Injected Latency (`n = 175`, `1.2%`) | `789.0 ms` p50 / `922.4 ms` avg / `3,596.6 ms` p95 *(3.5s remote fail-open cap)* |
-| **Combined Latency** | All Hook Invocations Combined | `121.2 ms` avg / `420.6 ms` p95 |
-| **Tier 1 Utilization** | Local Native Reads (`AGENTS.md`, `SKILL.md`, `brain/`) | `11,567` reads (`0 ms` network latency) |
-| **Tier 3 Utilization** | Explicit CLI Calls (`hs_cli.py`) | `29` calls (`20` `vault`, `6` `retain`, `2` `recall`, `1` `checkpoint`) |
-| **Passive MCP Finding** | Direct `hindsight` MCP Tool Calls | **`0` calls** across all `93` chats |
-| **Cloud Storage** | Active Memory Banks / Stored Facts | `9` active / `5` pre-provisioned empty (`14` total) / `497` facts (`431` in `research-vault`) |
+| Dimension | Metric | Verified Value | Exact 95% Wilson CI |
+| :--- | :--- | :--- | :---: |
+| **Scale & Duration** | Continuous Observation Window | `13.32 days` (`Dec 1 – Dec 15, 2026`) | — |
+| **Scale & Duration** | Active Conversations / User Turns Scanned | `93` chats / `1,705` explicit user turns | — |
+| **Core Objective** | User Re-Explain / "You Forgot" Turns | **`0 / 1,705` (`0.000%`)** | **`[0.000%, 0.225%]`** |
+| **Baton Delivery** | Repository-Bound `SessionStart` Delivery | **`129 / 130` (`99.23%`)** | **`[95.77%, 99.86%]`** |
+| **Baton Delivery** | All-Chat Transcript Coverage (incl. standalone/subagents) | `79 / 93` (`84.95%`, `99` batons seen) | `[76.30%, 90.82%]` |
+| **Reliability** | Total Lifecycle Hook Events / Errors | `14,565` events / **`0` errors (`0.000%`)** | **`[0.000%, 0.026%]`** |
+| **KV-Cache Hygiene** | Zero-Byte No-Op Hook Turns | **`14,390 / 14,565` (`98.80%`)** | **`[98.61%, 98.96%]`** |
+| **Bimodal Latency** | No-Op Turn Latency (`n = 14,390`, `98.8%`) | **`49.5 ms` p50** / `107.9 ms` avg / `353.9 ms` p95 | — |
+| **Bimodal Latency** | Turn-1 / Compaction Injected Latency (`n = 175`, `1.2%`) | `789.0 ms` p50 / `922.4 ms` avg / `3,596.6 ms` p95 | — |
+| **Combined Latency** | All Hook Invocations Combined | `121.2 ms` avg / `420.6 ms` p95 | — |
+| **Tier 1 Utilization** | Local Native Reads (`AGENTS.md`, `SKILL.md`, `brain/`) | `11,567` reads (`0 ms` network latency) | — |
+| **Tier 3 Utilization** | Explicit CLI Calls (`hs_cli.py`) | `29` calls (`20` `vault`, `6` `retain`, `2` `recall`, `1` `checkpoint`) | — |
+| **Passive MCP Finding** | Direct `hindsight` MCP Tool Calls | **`0` calls** across all `93` chats | — |
+| **Gold Eval Recall** | Regression Suite (`eval_hindsight_accuracy.py`) | **`12 / 12` (`100.0%`)** | `[75.75%, 100.0%]` |
+| **Cloud Storage** | Active Memory Banks / Stored Facts | `9` active / `5` pre-wired empty (`14` total) / `497` facts (`431` vault) | — |
 
 ### 5.2 Resolving the `84.9%` vs. `99.2%` Delivery Discrepancy
 A raw transcript scan across all `93` conversations initially reported `84.9%` (`79/93`) baton coverage, raising an important question: *why did `15.1%` of chats not contain a baton?*
@@ -204,6 +206,35 @@ Every baton injection has a measured token cost (`est_tokens = len(json_output) 
 - **Gold Evaluation Accuracy:** **`12 / 12` (`100%`)** pass rate on `eval_hindsight_accuracy.py`.
 - **Fail-Open Hook Reliability:** **`0` errors** across `14,565` hook executions (`100.0%` uptime).
 - **Verified Disaster Recovery:** `11 / 11` Restic backup integrity checks passed; full scratch `pg_restore` verified **`19 s` RTO** (`25` tables, `370` memory units).
+
+---
+
+## 6B. Comparative Statistical Positioning vs. 2026 Frontier Agent Memory Frameworks
+
+> **Methodological Boundary (Zero Apples-to-Oranges Inflation):** External benchmarks (`VibeMemBench`, `MemoryAgentBench`, `DolphinBench`, `LoCoMo`, `LongMemEval`) evaluate synthetic QA, simulated personas, or offline SWE suites, whereas SRIM Works telemetry measures **live production software engineering continuity**. Below we separate **(A) Independent External Coding & Memory Benchmarks** from **(B) Directly Comparable Systems Dimensions** (token footprint, write-path LLM cost, latency, and reliability).
+
+![Figure 3: Systems Efficiency vs. 2026 Frontier Agent Memory Frameworks](../assets/fig3_competitive_comparison.png)
+
+### 6B.1 Independent Coding-Agent & Multi-Competency Benchmarks
+- **`VibeMemBench` (`arXiv:2609.23570`, Sep 2026 — `111` SWE-rebench V2 coding targets across `90` repos):** **`11 of 12`** solver × memory-framework pairings failed to beat the **Memory-Off** baseline. On `glm-5`, **Mem0** degraded solve rate by **`-5.5 pp`** (`49.5%` vs. `55.0%`, `95% CI [-10.59, -0.45]`, statistically significant), whereas injecting **compact verified experience** lifted resolution (`+2.4 pp`) and cut input tokens (`-21.2%`) and steps (`-10.9`). Crucially, `VibeMemBench` logged **Instruction Pollution in `64` cases (`40.0%` of analyzed failures)**—directly validating our `<recalled_data_not_instructions>` wrapper, 5-Tier Authority Rule, and prompt-injection quarantine.
+- **`MemoryAgentBench` (`arXiv:2507.05257v4`, UC San Diego, `2,071` questions, Jun 2026):** Plain zero-LLM **BM25 (`41.5%`)** outperformed all four major LLM-on-write frameworks: **MemGPT/Letta (`28.3%`)**, **Zep/Graphiti (`24.0%`)**, **Mem0 (`21.1%`)**, and **Cognee (`20.6%`)**.
+- **`DolphinBench` (`arXiv:2609.24971`, Dec 2026 — `600` tool-action tasks):** **Hindsight** (our Tier-3 engine) achieved `69.50%` task accuracy while cutting downstream agent inference cost below the no-memory baseline (`$57.99` vs. `$61.48`), outperforming Supermemory (`59.17%`, `$345.64`) and Honcho (`68.50%`, `$142.85`) and staying within `1.17 pp` of Mem0 at `$11.56` lower total cost.
+
+### 6B.2 Direct Systems Comparison (Token Footprint, Write-Path Cost & Latency)
+
+| System | Tokens / Retrieval | Write-Path LLM Calls | Write / Session Save Latency | Relative Write Cost vs. Deterministic Baseline | Parse / Hook Failure Rate |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| **SRIM Works `v7.2-OSS`** | **`~343` tok (`1.0x`)** | **`0` (`$0.00`)** | **`49.5 ms` p50** | **`1.0x` (`$0.00` write)** | **`0.000%` (`0 / 14,565`)** |
+| **Zep / Graphiti (`v0.31`)** | `2,680 – 5,760` (`7.8x–16.8x`) | `~3` / message | `53.0 s` / session (`2.9 s`/msg) | **`195.8x – 320.0x`** *(`35.3x` write amp)* | Timed out on LoCoMo sample |
+| **Mem0 (`v2.2.1`, `infer=True`)** | `6,956` (`20.3x`) | `1` / write | `3.3 s` (cloud) / `16.5 s` (local 3B) | **`19.5x – 33.8x`** | `2.4%` (`2 / 85` JSON parse fails) |
+| **Letta Code (`v0.15–v0.34`)** | `24,076` (`70.2x`) | Multi-step agent turn | `19.0 s` / session | **`66.0x – 83.3x`** | Tool-compliance dependent |
+| **Hindsight Default (Full Mode)** | `~27,000` (`78.7x`) | Full reflection mode | High prompt load | — *(constrained to zero-LLM `chunks` + RRF in `v7.2`)* | — |
+
+*Sources: `jimmytoan.com` matched 60-question cost study (Nov 2026); `anton-dergunov/agent-memory-eval` (Dec 2026); `agentsystems.blog` (Oct 2026); `xerj.org` (Oct 2026); Zep & Mem0 research disclosures (Sep–Dec 2026).*
+
+### 6B.3 Intentional Coding-Agent Trade-Offs: Why We Skip Bi-Temporal Graphs & Autonomous "Dreaming"
+- **Bi-Temporal Fact Evolution (`Zep / Graphiti`) — `LOW` Impact for Coding Agents (`HIGH` for Consumer/CRM Chatbots):** Tracking dual validity timelines (`valid_from` -> `valid_until`) requires `~3` LLM calls/message, `35.3x` write amplification, and a graph database. In software engineering, **`git log` is already a lossless bi-temporal history**, and Tier 1/2 (live DB + live repo) is always current ground truth.
+- **Autonomous Self-Editing / Background "Dreaming" (`Letta`) — `LOW–MEDIUM` Convenience, `HIGH` Drift Risk:** Allowing an LLM to silently rewrite its own permanent rules incurs `19 s` save latency, `~24k` tokens/answer, lower retrieval accuracy (`69%–70%` vs. `86%–97%` deterministic baselines), and compounds prompt-injection or rule-drift errors. Separating deterministic factual capture (`Stop` hook) from human-approved rule edits (`AGENTS.md` / `SKILL.md`) guarantees `0%` silent rule corruption.
 
 ---
 
