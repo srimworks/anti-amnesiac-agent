@@ -10,7 +10,8 @@
 **Date:** December 15, 2026  
 **Version:** 1.0 (Production Telemetry Edition — Architecture `v7.2`)  
 **Repository:** [github.com/srimworks/anti-amnesiac-agent](https://github.com/srimworks/anti-amnesiac-agent)  
-**Blog Article:** [nuaibot.com/blog/zero-amnesia-agentic-engineering](https://www.nuaibot.com/blog/zero-amnesia-agentic-engineering/)  
+**Blog Articles:** [SRIM Works](https://srimworks.com/blogs/zero-amnesia-agentic-engineering/) · [NuAIBot](https://www.nuaibot.com/blog/zero-amnesia-agentic-engineering/)  
+**X (Twitter):** [@SrimWorks8188](https://x.com/SrimWorks8188)  
 **License:** MIT / Open Technical Release  
 **Keywords:** *Agentic Software Engineering, Persistent Context Memory, KV-Cache Preservation, Shift-Change Workset Baton, Prompt-Injection Quarantine, Hybrid Local-Cloud RAG, Token Economics*
 

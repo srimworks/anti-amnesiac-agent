@@ -13,7 +13,8 @@
 We are open-sourcing **Anti-Amnesiac Agent (`v7.2-OSS`)** alongside our technical white paper, ***Zero-Amnesia Agentic Engineering*** by **Alugunulla Vigneswara Kireeti (Vignesh)** (*SRIM Works / NuAIBot Technologies Pvt. Ltd.*).
 
 ### What's Included
-- **NuAIBot Engineering Blog Post:** [https://www.nuaibot.com/blog/zero-amnesia-agentic-engineering/](https://www.nuaibot.com/blog/zero-amnesia-agentic-engineering/)
+- **SRIM Works Engineering Blog:** [https://srimworks.com/blogs/zero-amnesia-agentic-engineering/](https://srimworks.com/blogs/zero-amnesia-agentic-engineering/)
+- **NuAIBot Engineering Blog:** [https://www.nuaibot.com/blog/zero-amnesia-agentic-engineering/](https://www.nuaibot.com/blog/zero-amnesia-agentic-engineering/)
 - **Consolidated Drop-In Skill (`skills/anti-amnesiac-memory/SKILL.md`):** Ready for Antigravity, Claude Code, Cursor, and Codex.
 - **Zero-Dependency Lifecycle Hooks (`scripts/hindsight_hooks.py`):** Stdlib-only Python `SessionStart`, `PreInvocation`, and `Stop` hooks with KV-cache preservation (`0` bytes on Turns `2..24`), pure-Python SHA-256 `[STALE_CHECK]`, item-level provenance, and non-destructive prompt-injection quarantine.
 - **Local-First & Hybrid CLI (`scripts/hs_cli.py`):** Works 100% locally out of the box (`WORKSET_CACHE.json` + local Markdown Research Vault) and upgrades seamlessly to PostgreSQL 16 + `pgvector` sync via `HINDSIGHT_API_URL`.

@@ -36,7 +36,8 @@ Audited directly via [`scripts/memory_scorecard.py`](scripts/memory_scorecard.py
 | **Gold Eval Recall Accuracy** | **`12 / 12` (`100%`)** |
 | **Disaster Recovery (`pg_restore`)** | **`19 s` RTO** (`11 / 11` Restic backup verification) |
 
-Read the full technical white paper & blog post:
+Read the full technical white paper & blog posts:
+- **SRIM Works Engineering Blog:** [srimworks.com/blogs/zero-amnesia-agentic-engineering](https://srimworks.com/blogs/zero-amnesia-agentic-engineering/)
 - **NuAIBot Engineering Blog:** [nuaibot.com/blog/zero-amnesia-agentic-engineering](https://www.nuaibot.com/blog/zero-amnesia-agentic-engineering/)
 - **PDF:** [whitepaper/zero_amnesia_agentic_engineering.pdf](whitepaper/zero_amnesia_agentic_engineering.pdf)
 - **Markdown:** [whitepaper/zero_amnesia_agentic_engineering.md](whitepaper/zero_amnesia_agentic_engineering.md)
@@ -117,6 +118,7 @@ Copy `.env.example` to `.env` and set `HINDSIGHT_API_URL` and `HINDSIGHT_BEARER_
       <a href="https://github.com/srimworks">github.com/srimworks</a> ·
       <a href="https://github.com/nuaibot">github.com/nuaibot</a> ·
       <a href="https://huggingface.co/kireetialugunulla">Hugging Face</a> ·
+      <a href="https://x.com/SrimWorks8188">X (@SrimWorks8188)</a> ·
       <a href="https://nuaibot.com/">nuaibot.com</a>
     </td>
   </tr>
