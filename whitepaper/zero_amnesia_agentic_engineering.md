@@ -1,9 +1,15 @@
 # Zero-Amnesia Agentic Engineering: Eliminating Cross-Session Context Loss via Deterministic Shift-Change Batons and Hybrid Local-Cloud Memory
 
-**Author:** Alugunulla Vigneswara Kireeti  
-**Affiliation:** SRIM Works  
+<p align="left">
+  <img src="../assets/author_kireeti.jpg" alt="Alugunulla Vigneswara Kireeti (Vignesh)" width="96" />
+</p>
+
+**Author:** Alugunulla Vigneswara Kireeti (Vignesh) — *Principal AI Systems Architect & Sovereign Engineering Lead*  
+**Affiliation:** SRIM Works / NuAIBot Technologies Pvt. Ltd. (Hyderabad, India)  
+**Profiles:** [LinkedIn](https://www.linkedin.com/in/vigneswara-kireeti-alugunulla-505293158/) · [github.com/srimworks](https://github.com/srimworks) · [github.com/nuaibot](https://github.com/nuaibot) · [Hugging Face](https://huggingface.co/kireetialugunulla) · [nuaibot.com](https://nuaibot.com/) · [kireeti.av@gmail.com](mailto:kireeti.av@gmail.com)  
 **Date:** December 15, 2026  
 **Version:** 1.0 (Production Telemetry Edition — Architecture `v7.2`)  
+**Repository:** [github.com/srimworks/anti-amnesiac-agent](https://github.com/srimworks/anti-amnesiac-agent)  
 **License:** MIT / Open Technical Release  
 **Keywords:** *Agentic Software Engineering, Persistent Context Memory, KV-Cache Preservation, Shift-Change Workset Baton, Prompt-Injection Quarantine, Hybrid Local-Cloud RAG, Token Economics*
 
@@ -216,3 +222,15 @@ Transparent reporting of current boundaries:
 ## 9. Conclusion
 
 Eliminating AI agent amnesia does not require heavyweight LLM memory summarizers, expensive per-turn vector queries, or fragile blocking hooks. As demonstrated across `93` production conversations and `14,565` hook executions at SRIM Works, a **deterministic, zero-LLM three-tier hybrid architecture**—combining `0 ms` local rules, KV-cache-preserving Shift-Change Workset Batons (`99.2%` repo `SessionStart` delivery), SHA-256 stale-file guards, provenance quarantine, and a pre-search Research Vault—removes the human from acting as the agent's memory unit (`0` reminder turns), achieves `100%` hook reliability, and returns **`8.6x – 14.2x` in net token savings**.
+
+---
+
+## About the Author
+
+**Alugunulla Vigneswara Kireeti (Vignesh)** is the **Principal AI Systems Architect & Sovereign Engineering Lead** at **SRIM Works / NuAIBot Technologies Pvt. Ltd.** (Hyderabad, India). Bridging 16+ years across Fortune 500 enterprise systems governance (Goldman Sachs, S&P Global, Aon Hewitt, TE Connectivity, Mylan) and hands-on sovereign AI engineering, he specializes in LLM post-training (QLoRA SFT/DPO), custom CUDA kernels, Hybrid & Evidence-Grounded RAG, real-time multilingual Voice AI with WebRTC, zero-trust edge gateways, and high-throughput PostgreSQL 16 & Rust infrastructure. He holds an Executive MBA from the University of Michigan Ross School of Business, an MBA in Finance (Osmania University), a Master's in Business Law (NALSAR), and Neo4j Triple Crown Certifications.
+
+- **LinkedIn:** [linkedin.com/in/vigneswara-kireeti-alugunulla-505293158](https://www.linkedin.com/in/vigneswara-kireeti-alugunulla-505293158/)
+- **GitHub:** [github.com/srimworks](https://github.com/srimworks) · [github.com/nuaibot](https://github.com/nuaibot)
+- **Hugging Face:** [huggingface.co/kireetialugunulla](https://huggingface.co/kireetialugunulla)
+- **Website:** [nuaibot.com](https://nuaibot.com/)
+- **Email:** [kireeti.av@gmail.com](mailto:kireeti.av@gmail.com)

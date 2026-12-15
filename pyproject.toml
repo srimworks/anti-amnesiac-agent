@@ -6,8 +6,14 @@ readme = "README.md"
 license = { text = "MIT" }
 requires-python = ">=3.10"
 authors = [
-  { name = "Alugunulla Vigneswara Kireeti", email = "vigneshceo@users.noreply.github.com" }
+  { name = "Alugunulla Vigneswara Kireeti (Vignesh)", email = "kireeti.av@gmail.com" }
 ]
+
+[project.urls]
+Homepage = "https://github.com/srimworks/anti-amnesiac-agent"
+Repository = "https://github.com/srimworks/anti-amnesiac-agent"
+Author = "https://www.linkedin.com/in/vigneswara-kireeti-alugunulla-505293158/"
+Organization = "https://nuaibot.com/"
 
 [tool.ruff]
 target-version = "py310"

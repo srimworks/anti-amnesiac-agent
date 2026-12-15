@@ -42,22 +42,48 @@
   #body
 ]
 
-// Title Banner
+// Title Banner with Author Portrait & Clickable Credentials
 #block(
   width: 100%,
   fill: rgb("#0f172a"),
-  inset: (x: 16pt, y: 16pt),
-  radius: 4pt,
+  inset: (x: 16pt, y: 15pt),
+  radius: 5pt,
 )[
-  #text(size: 8.5pt, weight: "bold", fill: rgb("#93c5fd"), tracking: 0.8pt)[TECHNICAL WHITE PAPER · PRODUCTION TELEMETRY EDITION · DECEMBER 2026]
+  #text(size: 8pt, weight: "bold", fill: rgb("#93c5fd"), tracking: 0.9pt)[TECHNICAL WHITE PAPER · PRODUCTION TELEMETRY EDITION · DECEMBER 2026]
   #v(5pt)
-  #text(size: 16.5pt, weight: "bold", fill: white)[
+  #text(size: 15.5pt, weight: "bold", fill: white, hyphenate: false)[
     Zero-Amnesia Agentic Engineering: Eliminating Cross-Session Context Loss via Deterministic Shift-Change Batons and Hybrid Local-Cloud Memory
   ]
+  #v(10pt)
+  #line(length: 100%, stroke: 0.4pt + rgb("#334155"))
   #v(8pt)
-  #text(size: 10pt, fill: rgb("#e2e8f0"))[
-    *Alugunulla Vigneswara Kireeti* — SRIM Works
-  ]
+  #grid(
+    columns: (52pt, 1fr),
+    column-gutter: 12pt,
+    align: horizon,
+    box(
+      width: 50pt,
+      height: 50pt,
+      radius: 25pt,
+      clip: true,
+      fill: white,
+      stroke: 1.5pt + rgb("#60a5fa"),
+      image("../assets/author_kireeti.jpg", width: 50pt, height: 50pt, fit: "cover"),
+    ),
+    [
+      #text(size: 10.5pt, weight: "bold", fill: white)[Alugunulla Vigneswara Kireeti (Vignesh)] \
+      #text(size: 8.6pt, fill: rgb("#cbd5e1"))[Principal AI Systems Architect & Sovereign Engineering Lead · SRIM Works / NuAIBot Technologies Pvt. Ltd.] \
+      #v(2pt)
+      #text(size: 8pt, fill: rgb("#93c5fd"))[
+        #link("https://www.linkedin.com/in/vigneswara-kireeti-alugunulla-505293158/")[LinkedIn] ·
+        #link("https://github.com/srimworks")[github.com/srimworks] ·
+        #link("https://github.com/nuaibot")[github.com/nuaibot] ·
+        #link("https://huggingface.co/kireetialugunulla")[Hugging Face] ·
+        #link("https://nuaibot.com/")[nuaibot.com] ·
+        #link("mailto:kireeti.av@gmail.com")[kireeti.av\@gmail.com]
+      ]
+    ],
+  )
 ]
 
 #v(8pt)
@@ -67,7 +93,7 @@
   - *0 user re-explain / reminder turns (0.0%)* across 1,705 explicit user turns.
   - *99.2% (129 / 130)* repository-bound `SessionStart` baton delivery (*84.9%* across all chats including standalone non-project chats and subagents).
   - *100.0% hook reliability (0 errors across 14,565 events)* with *49.5 ms p50* latency on KV-cache-preserving no-op turns (`98.8%` of calls).
-  - *~440,000 – 758,000 net tokens saved* (*8.6x – 14.2x ROI* against `57,603` baton tokens injected).
+  - *\~440,000 – 758,000 net tokens saved* (*8.6x – 14.2x ROI* against `57,603` baton tokens injected).
   - *12 / 12 (100%)* Gold Evaluation accuracy and *19 s RTO* verified via scratch `pg_restore`.
 ]
 
@@ -149,3 +175,46 @@ The sanitized, zero-dependency implementation (`anti-amnesiac-agent v7.2-OSS`, M
 
 = Conclusion
 By combining `0 ms` local deterministic rules, KV-cache-preserving Shift-Change Workset Batons (`99.2%` repo `SessionStart` delivery), SHA-256 stale-file guards, non-destructive prompt-injection quarantine, and a pre-search Research Vault, the SRIM Works Anti-Amnesiac Agent eliminates cross-session amnesia (`0` reminder turns), maintains `100%` hook reliability, and delivers an `8.6x–14.2x` net token ROI.
+
+#v(10pt)
+#block(
+  width: 100%,
+  fill: rgb("#f8fafc"),
+  stroke: 0.6pt + rgb("#cbd5e1"),
+  inset: 11pt,
+  radius: 4pt,
+  breakable: false,
+)[
+  #grid(
+    columns: (58pt, 1fr),
+    column-gutter: 12pt,
+    align: top,
+    box(
+      width: 56pt,
+      height: 56pt,
+      radius: 28pt,
+      clip: true,
+      fill: white,
+      stroke: 1.2pt + rgb("#1d4ed8"),
+      image("../assets/author_kireeti.jpg", width: 56pt, height: 56pt, fit: "cover"),
+    ),
+    [
+      #text(size: 10pt, weight: "bold", fill: rgb("#0f172a"))[About the Author — Alugunulla Vigneswara Kireeti (Vignesh)]
+      #v(2pt)
+      #text(size: 8.6pt, fill: rgb("#334155"))[
+        *Principal AI Systems Architect & Sovereign Engineering Lead* at *SRIM Works / NuAIBot Technologies Pvt. Ltd.* (Hyderabad, India). Bridges 16+ years across Fortune 500 enterprise governance (Goldman Sachs, S&P Global, Aon Hewitt, TE Connectivity, Mylan) and sovereign AI systems engineering—specializing in LLM post-training (QLoRA SFT/DPO), custom CUDA kernels, Hybrid & Evidence-Grounded RAG, real-time multilingual Voice AI, zero-trust edge gateways, and high-throughput PostgreSQL 16 & Rust infrastructure. Executive MBA (University of Michigan Ross), MBA Finance (Osmania), MBL (NALSAR), Neo4j Triple Crown Certified.
+      ]
+      #v(3pt)
+      #text(size: 8.2pt, fill: rgb("#1d4ed8"))[
+        *Profiles & Code:*
+        #link("https://www.linkedin.com/in/vigneswara-kireeti-alugunulla-505293158/")[LinkedIn] |
+        #link("https://github.com/srimworks/anti-amnesiac-agent")[GitHub (Repo)] |
+        #link("https://github.com/srimworks")[github.com/srimworks] |
+        #link("https://github.com/nuaibot")[github.com/nuaibot] |
+        #link("https://huggingface.co/kireetialugunulla")[Hugging Face] |
+        #link("https://nuaibot.com/")[nuaibot.com] |
+        #link("mailto:kireeti.av@gmail.com")[kireeti.av\@gmail.com]
+      ]
+    ],
+  )
+]

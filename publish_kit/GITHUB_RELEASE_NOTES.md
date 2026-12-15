@@ -1,6 +1,7 @@
 # GitHub Release Notes — `v1.0.0` (`Anti-Amnesiac Agent v7.2-OSS`)
 
-**Suggested Repository Name:** `anti-amnesiac-agent` (under `https://github.com/VigneshCEO/anti-amnesiac-agent` or `srimworks/anti-amnesiac-agent`)  
+**Canonical Repository:** `https://github.com/srimworks/anti-amnesiac-agent`  
+**Author:** Alugunulla Vigneswara Kireeti (Vignesh) — Principal AI Systems Architect & Sovereign Engineering Lead, SRIM Works / NuAIBot Technologies Pvt. Ltd. ([LinkedIn](https://www.linkedin.com/in/vigneswara-kireeti-alugunulla-505293158/) · [github.com/srimworks](https://github.com/srimworks) · [github.com/nuaibot](https://github.com/nuaibot) · [Hugging Face](https://huggingface.co/kireetialugunulla) · [nuaibot.com](https://nuaibot.com/))  
 **Suggested GitHub Topics:** `ai-agents`, `agent-memory`, `coding-agents`, `mcp`, `kv-cache`, `prompt-injection-defense`, `antigravity`, `developer-tools`, `whitepaper`  
 **Release Tag:** `v1.0.0`  
 **Release Title:** `v1.0.0 — Zero-Amnesia Agentic Engineering (Skill + Hooks + White Paper)`
@@ -9,7 +10,7 @@
 
 ## Release Body (Copy-Paste into GitHub Releases)
 
-We are open-sourcing **Anti-Amnesiac Agent (`v7.2-OSS`)** alongside our technical white paper, ***Zero-Amnesia Agentic Engineering*** by **Alugunulla Vigneswara Kireeti (SRIM Works)**.
+We are open-sourcing **Anti-Amnesiac Agent (`v7.2-OSS`)** alongside our technical white paper, ***Zero-Amnesia Agentic Engineering*** by **Alugunulla Vigneswara Kireeti (Vignesh)** (*SRIM Works / NuAIBot Technologies Pvt. Ltd.*).
 
 ### What's Included
 - **Consolidated Drop-In Skill (`skills/anti-amnesiac-memory/SKILL.md`):** Ready for Antigravity, Claude Code, Cursor, and Codex.

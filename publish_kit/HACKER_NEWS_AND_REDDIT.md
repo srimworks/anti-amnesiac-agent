@@ -5,10 +5,10 @@
 ## 1. Show HN (`news.ycombinator.com`)
 
 **Title:** `Show HN: Anti-Amnesiac Agent – Stdlib hooks & Research Vault that cut agent reminder turns to 0`  
-**URL:** `https://github.com/VigneshCEO/anti-amnesiac-agent`
+**URL:** `https://github.com/srimworks/anti-amnesiac-agent`
 
 **First Comment (Author Context — Copy-Paste Immediately After Submitting):**
-Hi HN — I'm Alugunulla Vigneswara Kireeti (SRIM Works). Over the last few months of using coding agents across 30+ repos, I got fed up with acting as the agent's external memory unit after every context compaction or fresh chat.
+Hi HN — I'm Alugunulla Vigneswara Kireeti (Vignesh), Principal AI Systems Architect at SRIM Works / NuAIBot Technologies (https://nuaibot.com/ | https://www.linkedin.com/in/vigneswara-kireeti-alugunulla-505293158/). Over the last few months of using coding agents across 30+ repos, I got fed up with acting as the agent's external memory unit after every context compaction or fresh chat.
 
 We tried passive MCP RAG, local SQLite stores, and blocking `PreToolUse` hooks—all failed in production for different reasons (blocking hooks deadlocked fresh sessions; passive MCP memory was invoked **0 times across 93 real chats** because the model doesn't know what it doesn't know).
 
@@ -45,5 +45,6 @@ Sharing our 13.32-day production telemetry study and MIT open-source tooling (**
 
 Runs **100% locally out of the box** (with optional PostgreSQL 16 + `pgvector` cloud sync).
 
-- **GitHub + Drop-In `SKILL.md`:** `https://github.com/VigneshCEO/anti-amnesiac-agent`
+- **GitHub + Drop-In `SKILL.md`:** `https://github.com/srimworks/anti-amnesiac-agent`
 - **Full Technical White Paper (PDF):** `whitepaper/zero_amnesia_agentic_engineering.pdf`
+- **Author:** Alugunulla Vigneswara Kireeti (Vignesh) · [LinkedIn](https://www.linkedin.com/in/vigneswara-kireeti-alugunulla-505293158/) · [github.com/srimworks](https://github.com/srimworks) · [Hugging Face](https://huggingface.co/kireetialugunulla) · [nuaibot.com](https://nuaibot.com/)

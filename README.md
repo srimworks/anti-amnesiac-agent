@@ -2,8 +2,12 @@
 
 **Zero-Amnesia Agentic Engineering: Deterministic Shift-Change Workset Batons, KV-Cache Preservation, SHA-256 Stale Guards, and Hybrid Local-Cloud Memory for AI Coding Agents.**
 
-*Created by **Alugunulla Vigneswara Kireeti** — **SRIM Works***
+*Created by **Alugunulla Vigneswara Kireeti (Vignesh)** — Principal AI Systems Architect & Sovereign Engineering Lead, **SRIM Works / NuAIBot Technologies Pvt. Ltd.***
 
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Vigneswara%20Kireeti-0A66C2.svg)](https://www.linkedin.com/in/vigneswara-kireeti-alugunulla-505293158/)
+[![GitHub](https://img.shields.io/badge/GitHub-srimworks-181717.svg)](https://github.com/srimworks)
+[![Hugging Face](https://img.shields.io/badge/Hugging%20Face-kireetialugunulla-FFD21E.svg)](https://huggingface.co/kireetialugunulla)
+[![Website](https://img.shields.io/badge/Website-nuaibot.com-1D4ED8.svg)](https://nuaibot.com/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Python 3.10+ Stdlib Only](https://img.shields.io/badge/Python-3.10%2B%20Stdlib%20Only-green.svg)](#quick-start-local-only-mode)
 [![White Paper PDF](https://img.shields.io/badge/White%20Paper-PDF-red.svg)](whitepaper/zero_amnesia_agentic_engineering.pdf)
@@ -63,7 +67,7 @@ Requires only **Python 3.10+** (zero `pip` packages, zero cloud server required)
 
 ```bash
 # 1. Clone the repository
-git clone https://github.com/VigneshCEO/anti-amnesiac-agent.git
+git clone https://github.com/srimworks/anti-amnesiac-agent.git
 cd anti-amnesiac-agent
 
 # 2. Run the automated verification suite
@@ -98,6 +102,28 @@ Copy `.env.example` to `.env` and set `HINDSIGHT_API_URL` and `HINDSIGHT_BEARER_
 
 ---
 
+## Author
+
+<table>
+  <tr>
+    <td width="110" align="center">
+      <img src="assets/author_kireeti.jpg" alt="Alugunulla Vigneswara Kireeti (Vignesh)" width="96" />
+    </td>
+    <td>
+      <strong>Alugunulla Vigneswara Kireeti (Vignesh)</strong><br />
+      <em>Principal AI Systems Architect &amp; Sovereign Engineering Lead · SRIM Works / NuAIBot Technologies Pvt. Ltd.</em><br /><br />
+      <a href="https://www.linkedin.com/in/vigneswara-kireeti-alugunulla-505293158/">LinkedIn</a> ·
+      <a href="https://github.com/srimworks">github.com/srimworks</a> ·
+      <a href="https://github.com/nuaibot">github.com/nuaibot</a> ·
+      <a href="https://huggingface.co/kireetialugunulla">Hugging Face</a> ·
+      <a href="https://nuaibot.com/">nuaibot.com</a> ·
+      <a href="mailto:kireeti.av@gmail.com">kireeti.av@gmail.com</a>
+    </td>
+  </tr>
+</table>
+
+---
+
 ## License
 
-MIT License © 2026 **Alugunulla Vigneswara Kireeti (SRIM Works)**
+MIT License © 2026 **Alugunulla Vigneswara Kireeti (SRIM Works / NuAIBot Technologies Pvt. Ltd.)**

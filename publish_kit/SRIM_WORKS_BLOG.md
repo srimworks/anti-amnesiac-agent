@@ -1,13 +1,16 @@
 ---
 title: "Zero-Amnesia Agentic Engineering: How We Cut Cross-Session Agent Reminder Turns to Zero"
-author: "Alugunulla Vigneswara Kireeti"
-organization: "SRIM Works"
+author: "Alugunulla Vigneswara Kireeti (Vignesh)"
+author_title: "Principal AI Systems Architect & Sovereign Engineering Lead"
+author_photo: "/assets/author_kireeti.jpg"
+author_linkedin: "https://www.linkedin.com/in/vigneswara-kireeti-alugunulla-505293158/"
+organization: "SRIM Works / NuAIBot Technologies Pvt. Ltd."
 date: "2026-12-15"
 slug: "zero-amnesia-agentic-engineering"
 description: "Production telemetry from 93 chats and 14,565 hook invocations showing how deterministic Shift-Change Workset Batons and a Research Vault $0 Shield beat passive MCP RAG with 8.6x–14.2x net token ROI."
-tags: ["AI Agents", "Agent Memory", "KV-Cache", "PostgreSQL", "Open Source", "SRIM Works"]
+tags: ["AI Agents", "Agent Memory", "KV-Cache", "PostgreSQL", "Open Source", "SRIM Works", "NuAIBot"]
 whitepaper_pdf: "/downloads/zero_amnesia_agentic_engineering.pdf"
-github_repo: "https://github.com/VigneshCEO/anti-amnesiac-agent"
+github_repo: "https://github.com/srimworks/anti-amnesiac-agent"
 ---
 
 # Zero-Amnesia Agentic Engineering: How We Cut Cross-Session Agent Reminder Turns to Zero
@@ -40,4 +43,12 @@ Meanwhile, three deterministic mechanisms handled 100% of real cross-session con
 We have released the complete technical white paper and the MIT-licensed, zero-dependency implementation (supporting **100% Local-Only Mode** out of the box):
 
 - **[Download the Technical White Paper (PDF)](../whitepaper/zero_amnesia_agentic_engineering.pdf)**
-- **[Explore the GitHub Repository & Drop-In Agent Skill](https://github.com/VigneshCEO/anti-amnesiac-agent)**
+- **[Explore the GitHub Repository & Drop-In Agent Skill](https://github.com/srimworks/anti-amnesiac-agent)**
+
+---
+
+### About the Author
+
+![Alugunulla Vigneswara Kireeti (Vignesh)](../assets/author_kireeti.jpg)
+
+**Alugunulla Vigneswara Kireeti (Vignesh)** is the **Principal AI Systems Architect & Sovereign Engineering Lead** at **SRIM Works / NuAIBot Technologies Pvt. Ltd.** Connect on [LinkedIn](https://www.linkedin.com/in/vigneswara-kireeti-alugunulla-505293158/), [GitHub (`srimworks`)](https://github.com/srimworks), [GitHub (`nuaibot`)](https://github.com/nuaibot), [Hugging Face](https://huggingface.co/kireetialugunulla), or [nuaibot.com](https://nuaibot.com/).

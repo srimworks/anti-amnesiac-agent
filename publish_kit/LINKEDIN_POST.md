@@ -20,12 +20,13 @@ Here is what the empirical telemetry actually showed:
 
 Today I am publishing both the full technical white paper (**Zero-Amnesia Agentic Engineering**) and the **MIT open-source implementation** (100% Python stdlib, works in Local-Only Mode with zero server required, plus built-in prompt-injection quarantine and a 14-day self-auditing scorecard).
 
-- **GitHub Repo & Drop-In Skill:** `https://github.com/VigneshCEO/anti-amnesiac-agent`
+- **GitHub Repo & Drop-In Skill:** `https://github.com/srimworks/anti-amnesiac-agent`
 - **White Paper (PDF):** Attached directly below / in GitHub Releases
+- **More Open-Source AI Systems:** `https://github.com/srimworks` · `https://huggingface.co/kireetialugunulla` · `https://nuaibot.com/`
 
 If your team builds with Antigravity, Claude Code, Cursor, or Codex, run `memory_scorecard.py` on your own transcripts and see how much memory amnesia is quietly costing you.
 
-#AIEngineering #CodingAgents #LLMArchitecture #AgentMemory #DeveloperTools #OpenSource #SRIMWorks
+#AIEngineering #CodingAgents #LLMArchitecture #AgentMemory #DeveloperTools #OpenSource #SRIMWorks #NuAIBot
 
 ---
 

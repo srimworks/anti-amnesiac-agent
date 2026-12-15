@@ -5,7 +5,8 @@ description: Zero-Amnesia Agentic Memory Architecture (v7.2-OSS). Orchestrates d
 
 # Anti-Amnesiac Agent Memory Skill (`v7.2-OSS`)
 
-**Author:** Alugunulla Vigneswara Kireeti (SRIM Works)
+**Author:** Alugunulla Vigneswara Kireeti (Vignesh) — Principal AI Systems Architect & Sovereign Engineering Lead, SRIM Works / NuAIBot Technologies Pvt. Ltd.  
+**Links:** [LinkedIn](https://www.linkedin.com/in/vigneswara-kireeti-alugunulla-505293158/) · [github.com/srimworks](https://github.com/srimworks) · [github.com/nuaibot](https://github.com/nuaibot) · [Hugging Face](https://huggingface.co/kireetialugunulla) · [nuaibot.com](https://nuaibot.com/)
 
 ## 1. Zero-Overlap 3-Tier Division of Responsibility
 
