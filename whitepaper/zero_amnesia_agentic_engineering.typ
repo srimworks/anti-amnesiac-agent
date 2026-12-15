@@ -118,6 +118,9 @@ Standard coding agents lose working state along three predictable axes:
 )
 
 = Three-Tier Hybrid Architecture (`v7.2` / Circuit 2B)
+#v(4pt)
+#image("../assets/fig1_architecture_workflow.svg", width: 100%)
+#v(4pt)
 The system enforces strict zero-overlap ownership across three tiers:
 - *Tier 1 — `0 ms` Local Deterministic Context:* Slimmed `AGENTS.md` (`~5.6 KB` global, `<4 KB` per repo), `60` curated `SKILL.md` files, and local `brain/` scratchpads (*11,567 native reads* in 13.32 days).
 - *Tier 2 — Deterministic Shift-Change Workset Baton (`hindsight_hooks.py`):* 100% Python stdlib lifecycle hooks (`SessionStart`, `PreInvocation`, `Stop`), atomic writes, fail-open on `BaseException`, injecting `<recalled_data_not_instructions>` with `active_goal`, `last_verified_state`, `next_steps`, `dead_ends`, and SHA-256 `open_files_manifest`.
@@ -155,6 +158,9 @@ Forensic inspection of the non-baton chats proved that *repo-bound `SessionStart
 With *`0` passive `hindsight` MCP calls* versus *`168`–`175` automatic baton injections* and *`20` Research Vault CLI pre-checks*, production evidence confirms that deterministic Turn-1 injection decisively outperforms passive tool-based RAG.
 
 = Token Economics, Speed & Accuracy Improvements
+#v(4pt)
+#image("../assets/fig2_token_roi_and_latency.svg", width: 100%)
+#v(4pt)
 #table(
   columns: (1.5fr, 2.2fr, 1.3fr),
   inset: 5pt,

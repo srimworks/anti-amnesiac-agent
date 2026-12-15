@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 390" width="880" height="390" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8"/>
+    </marker>
+  </defs>
+
+  <rect width="880" height="390" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="20" y="28" font-size="13" font-weight="700" fill="#0f172a">Figure 1: Three-Tier Anti-Amnesiac Architecture &amp; KV-Cache-Preserving Hook Lifecycle (v7.2)</text>
+
+  <!-- Tier 1 -->
+  <rect x="20" y="44" width="840" height="74" rx="6" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.2"/>
+  <rect x="20" y="44" width="130" height="74" rx="6" fill="#1d4ed8"/>
+  <text x="85" y="76" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">TIER 1</text>
+  <text x="85" y="93" text-anchor="middle" font-size="9.5" fill="#dbeafe">0 ms Local</text>
+  <text x="168" y="68" font-size="11.5" font-weight="700" fill="#0f172a">Deterministic Local Context (Zero Network, Zero Drift)</text>
+  <text x="168" y="86" font-size="10" fill="#334155">AGENTS.md (~5.6 KB global + &lt;4 KB/repo)  ·  60 Curated SKILL.md Files  ·  brain/&lt;conv_id&gt;/ Artifacts</text>
+  <text x="168" y="104" font-size="9.5" font-weight="600" fill="#1d4ed8">Production Telemetry: 11,567 native reads in 13.32 days  |  0 ms network latency</text>
+
+  <!-- Tier 2 -->
+  <rect x="20" y="136" width="840" height="126" rx="6" fill="#ffffff" stroke="#0f172a" stroke-width="1.2"/>
+  <rect x="20" y="136" width="130" height="126" rx="6" fill="#0f172a"/>
+  <text x="85" y="191" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">TIER 2</text>
+  <text x="85" y="208" text-anchor="middle" font-size="9.5" fill="#93c5fd">Turn-1 Baton</text>
+  <text x="85" y="223" text-anchor="middle" font-size="8.5" fill="#cbd5e1">Stdlib-Only Hooks</text>
+
+  <!-- Hook 1: SessionStart -->
+  <rect x="166" y="150" width="205" height="98" rx="5" fill="#f1f5f9" stroke="#64748b" stroke-width="1"/>
+  <text x="176" y="169" font-size="10.5" font-weight="700" fill="#0f172a">1. SessionStart (Turn 1)</text>
+  <text x="176" y="186" font-size="9" fill="#334155">Injects Shift-Change Baton:</text>
+  <text x="176" y="200" font-size="8.8" fill="#334155">• Active Goal &amp; Verified State</text>
+  <text x="176" y="213" font-size="8.8" fill="#334155">• Next Steps &amp; Dead-Ends</text>
+  <text x="176" y="226" font-size="8.8" fill="#1d4ed8" font-weight="600">• Pure-Python SHA-256 [STALE_CHECK]</text>
+  <text x="176" y="240" font-size="8.5" fill="#047857" font-weight="600">99.2% Repo Delivery (129/130)</text>
+
+  <!-- Arrow 1->2 -->
+  <line x1="371" y1="199" x2="395" y2="199" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Hook 2: PreInvocation -->
+  <rect x="398" y="150" width="215" height="98" rx="5" fill="#ecfdf5" stroke="#10b981" stroke-width="1"/>
+  <text x="408" y="169" font-size="10.5" font-weight="700" fill="#065f46">2. PreInvocation (KV-Cache Gate)</text>
+  <text x="408" y="186" font-size="9" fill="#334155">Turns 2..24 &amp; Tool Loops:</text>
+  <text x="408" y="201" font-size="9.5" font-weight="700" fill="#047857">0 Bytes Injected (49.5 ms p50)</text>
+  <text x="408" y="216" font-size="8.8" fill="#334155">Re-injects ONLY on /compact</text>
+  <text x="408" y="229" font-size="8.8" fill="#334155">(&gt;512 B shrink) or every 25 turns</text>
+  <text x="408" y="241" font-size="8.5" fill="#065f46" font-weight="600">98.8% No-Op · Preserves KV-Cache</text>
+
+  <!-- Arrow 2->3 -->
+  <line x1="613" y1="199" x2="637" y2="199" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Hook 3: Stop -->
+  <rect x="640" y="150" width="206" height="98" rx="5" fill="#fff7ed" stroke="#f97316" stroke-width="1"/>
+  <text x="650" y="169" font-size="10.5" font-weight="700" fill="#9a3412">3. Stop (Provenance &amp; Sync)</text>
+  <text x="650" y="186" font-size="8.8" fill="#334155">• Sticky Goal meta-prompt filter</text>
+  <text x="650" y="199" font-size="8.8" fill="#334155">• Prompt-Injection Quarantine</text>
+  <text x="650" y="212" font-size="8.8" fill="#334155">• Privacy path blocklist</text>
+  <text x="650" y="225" font-size="8.8" fill="#334155">• Atomic WORKSET_CACHE.json</text>
+  <text x="650" y="240" font-size="8.5" fill="#9a3412" font-weight="600">0 Errors across 14,565 Events</text>
+
+  <!-- Arrow Tier 2 <-> Tier 3 -->
+  <line x1="743" y1="262" x2="743" y2="282" stroke="#1d4ed8" stroke-width="1.5" marker-end="url(#arrowBlue)"/>
+  <line x1="268" y1="282" x2="268" y2="262" stroke="#1d4ed8" stroke-width="1.5" marker-end="url(#arrowBlue)"/>
+
+  <!-- Tier 3 -->
+  <rect x="20" y="284" width="840" height="86" rx="6" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+  <rect x="20" y="284" width="130" height="86" rx="6" fill="#6d28d9"/>
+  <text x="85" y="320" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">TIER 3</text>
+  <text x="85" y="337" text-anchor="middle" font-size="9.5" fill="#ede9fe">Cloud Brain</text>
+  <text x="85" y="351" text-anchor="middle" font-size="8.5" fill="#ddd6fe">Optional Sync</text>
+  <text x="168" y="308" font-size="11.5" font-weight="700" fill="#0f172a">Isolated OCI PostgreSQL 16.15 + pgvector 0.8.7 (Circuit 2B: hindsight_db)</text>
+  <text x="168" y="326" font-size="9.8" fill="#334155">• Research Vault ($0 Shield): hs_cli.py vault → 431 indexed dossier facts (20 hits = 300k–500k tokens saved)</text>
+  <text x="168" y="342" font-size="9.8" fill="#334155">• Zero-LLM ARM64 Fast RRF (chunks mode, &lt;100 ms) · CONNECTION LIMIT 12 · 6h Restic Backups (19s RTO)</text>
+  <text x="168" y="358" font-size="9.2" font-weight="600" fill="#6d28d9">5-Tier Authority Rule: Live DB/APIs &gt; Git/AST &gt; AGENTS.md &gt; Recalled Baton &gt; Quarantined Notes</text>
+</svg>

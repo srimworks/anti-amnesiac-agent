@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 285" width="880" height="285" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="880" height="285" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="20" y="27" font-size="13" font-weight="700" fill="#0f172a">Figure 2: 13.32-Day Production Telemetry — Token Economics (8.6x–14.2x ROI) &amp; Bimodal Latency</text>
+
+  <!-- Left Panel: Token Economics -->
+  <rect x="20" y="42" width="430" height="224" rx="6" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="34" y="64" font-size="11" font-weight="700" fill="#0f172a">A. Token Economics (13.32 Days, 93 Chats)</text>
+
+  <!-- Bar 1: Baton Cost -->
+  <text x="34" y="92" font-size="9.5" fill="#334155">Baton Injection Cost (168 runs)</text>
+  <rect x="34" y="98" width="28" height="20" rx="3" fill="#ef4444"/>
+  <text x="68" y="112" font-size="9.5" font-weight="700" fill="#b91c1c">-57,603 tokens</text>
+
+  <!-- Bar 2: Research Vault -->
+  <text x="34" y="140" font-size="9.5" fill="#334155">Research Vault $0 Shield (20 vault hits)</text>
+  <rect x="34" y="146" width="215" height="20" rx="3" fill="#3b82f6"/>
+  <text x="255" y="160" font-size="9.5" font-weight="700" fill="#1d4ed8">+300k – 500k tokens</text>
+
+  <!-- Bar 3: Avoided Re-Briefing -->
+  <text x="34" y="188" font-size="9.5" fill="#334155">Avoided Re-Briefing (79 baton chats)</text>
+  <rect x="34" y="194" width="138" height="20" rx="3" fill="#0ea5e9"/>
+  <text x="178" y="208" font-size="9.5" font-weight="700" fill="#0369a1">+197.5k – 316k tokens</text>
+
+  <!-- Bar 4: Net Saved -->
+  <text x="34" y="236" font-size="9.5" font-weight="700" fill="#065f46">NET TOKENS SAVED (8.6x–14.2x ROI)</text>
+  <rect x="34" y="241" width="310" height="18" rx="3" fill="#10b981"/>
+  <text x="350" y="254" font-size="9.5" font-weight="700" fill="#047857">+440k – 758k</text>
+
+  <!-- Right Panel: Bimodal Latency & Delivery -->
+  <rect x="466" y="42" width="394" height="224" rx="6" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="480" y="64" font-size="11" font-weight="700" fill="#0f172a">B. Bimodal Hook Latency &amp; Reliability (14,565 Events)</text>
+
+  <!-- Latency Bar 1: No-Op p50 -->
+  <text x="480" y="92" font-size="9.5" fill="#334155">No-Op Turns p50 (n=14,390 · 98.8% of calls)</text>
+  <rect x="480" y="98" width="22" height="20" rx="3" fill="#10b981"/>
+  <text x="508" y="112" font-size="9.5" font-weight="700" fill="#047857">49.5 ms (0 bytes injected)</text>
+
+  <!-- Latency Bar 2: Combined Avg -->
+  <text x="480" y="140" font-size="9.5" fill="#334155">Combined Average (All 14,565 Hook Events)</text>
+  <rect x="480" y="146" width="52" height="20" rx="3" fill="#3b82f6"/>
+  <text x="538" y="160" font-size="9.5" font-weight="700" fill="#1d4ed8">121.2 ms avg</text>
+
+  <!-- Latency Bar 3: Turn-1 Injected p50 -->
+  <text x="480" y="188" font-size="9.5" fill="#334155">Turn-1 / Compaction Injected p50 (n=175 · 1.2%)</text>
+  <rect x="480" y="194" width="225" height="20" rx="3" fill="#6366f1"/>
+  <text x="711" y="208" font-size="9.5" font-weight="700" fill="#4338ca">789.0 ms</text>
+
+  <!-- KPI Footer Strip -->
+  <rect x="480" y="226" width="366" height="30" rx="4" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="0.8"/>
+  <text x="663" y="245" text-anchor="middle" font-size="9.2" font-weight="700" fill="#0f172a">0 Reminder Turns  ·  99.2% Repo Delivery  ·  0 Hook Errors  ·  12/12 Eval</text>
+</svg>

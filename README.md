@@ -46,6 +46,10 @@ Read the full technical white paper & blog posts:
 
 ## Architecture (`3 Non-Overlapping Tiers`)
 
+![Three-Tier Anti-Amnesiac Architecture & Hook Lifecycle](assets/fig1_architecture_workflow.png)
+
+![13.32-Day Production Telemetry — Token Economics & Bimodal Latency](assets/fig2_token_roi_and_latency.png)
+
 ```text
 Tier 1 (0 ms Local)   -> AGENTS.md (<6 KB) + curated SKILL.md + brain/
 Tier 2 (Turn-1 Baton) -> scripts/hindsight_hooks.py (SessionStart / PreInvocation / Stop)

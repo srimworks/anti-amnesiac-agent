@@ -62,6 +62,8 @@ The `v7.2` architecture was not designed in a vacuum; it emerged from five empir
 
 ## 3. System Architecture: Three Non-Overlapping Tiers
 
+![Figure 1: Three-Tier Anti-Amnesiac Architecture & KV-Cache-Preserving Hook Lifecycle (v7.2)](../assets/fig1_architecture_workflow.png)
+
 ```text
 +=============================================================================+
 | TIER 1: 0 ms Local Deterministic Context (Zero Network, Zero Drift)         |
@@ -173,6 +175,8 @@ Across `1,705` user turns in `93` conversations, agents invoked the passive `hin
 ---
 
 ## 6. Quantified Token Savings, Speed & Accuracy Improvements
+
+![Figure 2: 13.32-Day Production Telemetry — Token Economics (8.6x–14.2x ROI) & Bimodal Latency](../assets/fig2_token_roi_and_latency.png)
 
 ### 6.1 Token Economics (Auditable Calculation)
 
