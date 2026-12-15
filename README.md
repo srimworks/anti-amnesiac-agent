@@ -36,7 +36,8 @@ Audited directly via [`scripts/memory_scorecard.py`](scripts/memory_scorecard.py
 | **Gold Eval Recall Accuracy** | **`12 / 12` (`100%`)** |
 | **Disaster Recovery (`pg_restore`)** | **`19 s` RTO** (`11 / 11` Restic backup verification) |
 
-Read the full technical white paper:
+Read the full technical white paper & blog post:
+- **NuAIBot Engineering Blog:** [nuaibot.com/blog/zero-amnesia-agentic-engineering](https://www.nuaibot.com/blog/zero-amnesia-agentic-engineering/)
 - **PDF:** [whitepaper/zero_amnesia_agentic_engineering.pdf](whitepaper/zero_amnesia_agentic_engineering.pdf)
 - **Markdown:** [whitepaper/zero_amnesia_agentic_engineering.md](whitepaper/zero_amnesia_agentic_engineering.md)
 
