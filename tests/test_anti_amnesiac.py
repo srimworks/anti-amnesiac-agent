@@ -49,7 +49,7 @@ class TestAntiAmnesiacAgent(unittest.TestCase):
         assert snap is not None
         self.assertEqual(hindsight_hooks.check_file_freshness(snap, self.repo), "src/app.py")
 
-        self.sample_file.write_text("def run():\n    return 99\n", encoding="utf-8")
+        self.sample_file.write_text("def run():\n    return 9999\n", encoding="utf-8")
         stale = hindsight_hooks.check_file_freshness(snap, self.repo)
         self.assertIn("[STALE_CHECK: modified since recorded", stale)
 
