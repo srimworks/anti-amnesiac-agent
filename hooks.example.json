@@ -1,0 +1,37 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python /absolute/path/to/anti-amnesiac-agent/scripts/hindsight_hooks.py SessionStart"
+          }
+        ]
+      }
+    ],
+    "PreInvocation": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python /absolute/path/to/anti-amnesiac-agent/scripts/hindsight_hooks.py PreInvocation"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python /absolute/path/to/anti-amnesiac-agent/scripts/hindsight_hooks.py Stop"
+          }
+        ]
+      }
+    ]
+  }
+}

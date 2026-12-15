@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.agents/WORKSET_CACHE.json
+.agents/memory_telemetry.jsonl
+.agents/scorecard_state.json
+.agents/hindsight_credentials.json
+*.tmp.*
+.pytest_cache/
+.ruff_cache/
+.DS_Store
+Thumbs.db

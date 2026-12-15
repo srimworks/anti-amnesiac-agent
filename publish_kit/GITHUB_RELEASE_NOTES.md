@@ -1,0 +1,30 @@
+# GitHub Release Notes — `v1.0.0` (`Anti-Amnesiac Agent v7.2-OSS`)
+
+**Suggested Repository Name:** `anti-amnesiac-agent` (under `https://github.com/VigneshCEO/anti-amnesiac-agent` or `srimworks/anti-amnesiac-agent`)  
+**Suggested GitHub Topics:** `ai-agents`, `agent-memory`, `coding-agents`, `mcp`, `kv-cache`, `prompt-injection-defense`, `antigravity`, `developer-tools`, `whitepaper`  
+**Release Tag:** `v1.0.0`  
+**Release Title:** `v1.0.0 — Zero-Amnesia Agentic Engineering (Skill + Hooks + White Paper)`
+
+---
+
+## Release Body (Copy-Paste into GitHub Releases)
+
+We are open-sourcing **Anti-Amnesiac Agent (`v7.2-OSS`)** alongside our technical white paper, ***Zero-Amnesia Agentic Engineering*** by **Alugunulla Vigneswara Kireeti (SRIM Works)**.
+
+### What's Included
+- **Consolidated Drop-In Skill (`skills/anti-amnesiac-memory/SKILL.md`):** Ready for Antigravity, Claude Code, Cursor, and Codex.
+- **Zero-Dependency Lifecycle Hooks (`scripts/hindsight_hooks.py`):** Stdlib-only Python `SessionStart`, `PreInvocation`, and `Stop` hooks with KV-cache preservation (`0` bytes on Turns `2..24`), pure-Python SHA-256 `[STALE_CHECK]`, item-level provenance, and non-destructive prompt-injection quarantine.
+- **Local-First & Hybrid CLI (`scripts/hs_cli.py`):** Works 100% locally out of the box (`WORKSET_CACHE.json` + local Markdown Research Vault) and upgrades seamlessly to PostgreSQL 16 + `pgvector` sync via `HINDSIGHT_API_URL`.
+- **Empirical Self-Auditing Scorecard (`scripts/memory_scorecard.py`):** Measures repository-bound `SessionStart` delivery, bimodal latency split, and user reminder turns directly from local logs.
+- **Technical White Paper (`whitepaper/zero_amnesia_agentic_engineering.pdf`):** Full `13.32`-day production telemetry across `93` chats (`1,705` user turns, `14,565` hook invocations).
+
+### Verified Headline Results
+- **0 user re-explain / reminder turns** across `1,705` user turns (`93` chats)
+- **99.2% (`129 / 130`)** repository-bound `SessionStart` baton delivery
+- **100.0% reliability** (`0` errors across `14,565` hook events)
+- **49.5 ms p50** no-op mid-session hook latency
+- **~440k – 758k net tokens saved** (`8.6x – 14.2x` ROI)
+
+### Assets to Attach to GitHub Release
+1. `whitepaper/zero_amnesia_agentic_engineering.pdf`
+2. Source code (auto-attached `.zip` / `.tar.gz` by GitHub)
